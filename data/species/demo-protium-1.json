@@ -1,0 +1,253 @@
+{
+  "id": "demo-protium-1",
+  "demo": true,
+  "family": "Burseraceae",
+  "genus": "Protium",
+  "species": "sp. DEMO-1",
+  "status": "morphospecies",
+  "codes": [
+    "DEMO-009"
+  ],
+  "vernacular": [
+    {
+      "name": "nom-démo-9",
+      "language": "fr"
+    }
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "understory"
+    ],
+    "trunk_base": [
+      "buttressed"
+    ],
+    "exudate": [
+      "resin"
+    ],
+    "odor": [
+      "resinous"
+    ],
+    "stipules": [
+      "absent"
+    ],
+    "leaf_arrangement": [
+      "alternate"
+    ],
+    "leaf_type": [
+      "imparipinnate"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "brochidodromous"
+    ],
+    "inflorescence_position": [
+      "axillary"
+    ],
+    "inflorescence_type": [
+      "panicle"
+    ],
+    "flower_color": [
+      "green"
+    ],
+    "fruit_type": [
+      "drupe"
+    ],
+    "bark_texture": [
+      "smooth"
+    ],
+    "slash_color": [
+      "orange"
+    ],
+    "leaf_shape": [
+      "elliptic"
+    ],
+    "leaf_apex": [
+      "acuminate"
+    ],
+    "leaf_base": [
+      "rounded"
+    ],
+    "leaf_indumentum": [
+      "glabrous"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      26,
+      36
+    ],
+    "dbh_cm": [
+      28,
+      71
+    ],
+    "leaf_length_cm": [
+      6.8,
+      11.2
+    ],
+    "leaf_width_cm": [
+      2.7,
+      4.5
+    ],
+    "secondary_vein_pairs": [
+      8,
+      12
+    ],
+    "petiole_length_mm": [
+      7,
+      10
+    ],
+    "fruit_length_cm": [
+      1.9,
+      2.5
+    ],
+    "fruit_width_cm": [
+      1.5,
+      2.1
+    ],
+    "leaflet_count": [
+      5,
+      7
+    ]
+  },
+  "similar": [
+    {
+      "id": "demo-protium-2",
+      "difference": {
+        "fr": "Limbe de 14 cm en moyenne, contre 9 cm ici ; 13 paires de nervures, contre 10.",
+        "pt": "Lâmina com 14 cm em média, contra 9 cm aqui; 13 pares de nervuras, contra 10.",
+        "es": "Lámina de 14 cm en promedio, frente a 9 cm aquí; 13 pares de nervios, frente a 10.",
+        "en": "Blade 14 cm on average, versus 9 cm here; 13 vein pairs, versus 10."
+      }
+    }
+  ],
+  "ecology": {
+    "habitat": [
+      "slope"
+    ],
+    "altitude_m": [
+      50,
+      280
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      5,
+      6
+    ],
+    "fruiting": [
+      9,
+      10,
+      11
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.17,
+        "lon": -52.95,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": 4.08,
+        "lon": -53.19,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "1008",
+      "date": "2026-01-01",
+      "herbarium": "CAY",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-protium-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 170
+    }
+  ],
+  "references": [],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-11-30",
+  "updated": "2026-11-30"
+}

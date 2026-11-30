@@ -1,0 +1,7 @@
+* text=auto
+*.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.bat text eol=crlf
+*.jpg binary
+*.woff2 binary

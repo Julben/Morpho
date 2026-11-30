@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fiche d'espèce Morpho / Morpho species record",
+  "type": "object",
+  "required": ["id", "family", "genus", "species", "status"],
+  "definitions": {
+    "text": { "description": "Texte simple, ou un texte par langue / Plain text, or one text per language", "oneOf": [{ "type": "string" }, { "type": "object", "properties": { "fr": { "type": "string" }, "pt": { "type": "string" }, "es": { "type": "string" }, "en": { "type": "string" } }, "additionalProperties": false }] },
+    "range": { "description": "[min, max] ou [valeur] / or [value]", "type": "array", "items": { "type": ["number", "null"] }, "minItems": 1, "maxItems": 2 },
+    "codes": { "type": "array", "items": { "type": "string" } },
+    "months": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } },
+    "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Identique au nom du fichier / Same as the file name" },
+    "demo": { "type": "boolean" },
+    "family": { "type": "string" }, "genus": { "type": "string", "pattern": "^[A-Z]" }, "species": { "type": "string", "description": "Épithète ou code : « sp. A », « cf. guianensis »" },
+    "authority": { "type": "string" },
+    "status": { "enum": ["morphospecies", "undescribed", "in_description", "uncertain", "described"] },
+    "codes": { "$ref": "#/definitions/codes" },
+    "synonyms": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "source": { "type": "string" } } } },
+    "vernacular": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "language": { "type": "string", "description": "Code ISO (fr, pt, pau = palikur, oym = wayãpi, gcr = créole guyanais…) ou nom libre" }, "source": { "type": "string" } } } },
+    "diagnosis": { "$ref": "#/definitions/text" },
+    "description": { "type": "object", "additionalProperties": { "$ref": "#/definitions/text" } },
+    "traits": { "type": "object", "description": "Valeurs : voir data/vocabulary.json", "additionalProperties": { "$ref": "#/definitions/codes" } },
+    "measurements": { "type": "object", "description": "Clés : voir data/vocabulary.json", "additionalProperties": { "$ref": "#/definitions/range" } },
+    "similar": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "difference": { "$ref": "#/definitions/text" } } } },
+    "ecology": { "type": "object", "properties": { "habitat": { "$ref": "#/definitions/codes" }, "altitude_m": { "$ref": "#/definitions/range" }, "notes": { "$ref": "#/definitions/text" } } },
+    "phenology": { "type": "object", "properties": { "flowering": { "$ref": "#/definitions/months" }, "fruiting": { "$ref": "#/definitions/months" }, "notes": { "$ref": "#/definitions/text" } } },
+    "distribution": { "type": "object", "properties": {
+      "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+      "occurrences": { "type": "array", "items": { "type": "object", "required": ["lat", "lon"], "properties": { "lat": { "type": "number", "minimum": -90, "maximum": 90 }, "lon": { "type": "number", "minimum": -180, "maximum": 180 }, "locality": { "type": "string" }, "precision_m": { "type": "number" }, "voucher": { "type": "string" } } } },
+      "notes": { "$ref": "#/definitions/text" } } },
+    "conservation": { "type": "object", "properties": { "iucn": { "enum": ["NE", "DD", "LC", "NT", "VU", "EN", "CR"] }, "notes": { "$ref": "#/definitions/text" } } },
+    "vouchers": { "type": "array", "items": { "type": "object", "properties": { "collector": { "type": "string" }, "number": { "type": "string" }, "date": { "$ref": "#/definitions/date" }, "herbarium": { "type": "string" }, "barcode": { "type": "string" }, "locality": { "type": "string" }, "type": { "type": "string" }, "url": { "type": "string" } } } },
+    "genetics": { "type": "array", "items": { "type": "object", "properties": { "marker": { "type": "string" }, "accession": { "type": "string" }, "url": { "type": "string" }, "source": { "type": "string" } } } },
+    "photos": { "type": "array", "items": { "type": "object", "required": ["organ"], "properties": {
+      "src": { "type": "string", "description": "photos/<id>/fichier.jpg ou adresse https" }, "iiif": { "type": "string", "description": "Adresse info.json d'un serveur IIIF" }, "thumb": { "type": "string" },
+      "organ": { "enum": ["habit", "base", "bark", "slash", "exudate", "twig", "stipule", "leaf_upper", "leaf_lower", "venation", "indumentum", "petiole", "inflorescence", "flower", "flower_section", "fruit", "seed", "seedling", "wood", "herbarium", "other"] },
+      "caption": { "$ref": "#/definitions/text" }, "author": { "type": "string" }, "license": { "type": "string" }, "date": { "$ref": "#/definitions/date" }, "specimen": { "type": "string" },
+      "px_per_cm": { "type": "number", "exclusiveMinimum": 0, "description": "Pixels de l'image pour 1 cm réel : active l'échelle et la comparaison à la même échelle" } }, "anyOf": [{ "required": ["src"] }, { "required": ["iiif"] }] } },
+    "references": { "type": "array", "items": { "type": "object", "properties": { "citation": { "type": "string" }, "doi": { "type": "string" }, "url": { "type": "string" } } } },
+    "links": { "type": "object", "description": "Nom affiché : adresse (GBIF, POWO, iNaturalist…)", "additionalProperties": { "type": "string" } },
+    "contributors": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "orcid": { "type": "string" } } } },
+    "created": { "$ref": "#/definitions/date" }, "updated": { "$ref": "#/definitions/date" }
+  },
+  "additionalProperties": false
+}

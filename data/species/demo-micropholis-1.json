@@ -1,0 +1,241 @@
+{
+  "id": "demo-micropholis-1",
+  "demo": true,
+  "family": "Sapotaceae",
+  "genus": "Micropholis",
+  "species": "sp. DEMO-1",
+  "status": "uncertain",
+  "codes": [
+    "DEMO-004"
+  ],
+  "vernacular": [
+    {
+      "name": "nom-démo-4",
+      "language": "fr"
+    }
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "canopy"
+    ],
+    "trunk_base": [
+      "buttressed"
+    ],
+    "exudate": [
+      "white_latex"
+    ],
+    "stipules": [
+      "absent"
+    ],
+    "leaf_arrangement": [
+      "distichous"
+    ],
+    "leaf_type": [
+      "simple"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "parallel"
+    ],
+    "inflorescence_position": [
+      "axillary"
+    ],
+    "inflorescence_type": [
+      "fascicle"
+    ],
+    "flower_color": [
+      "cream"
+    ],
+    "fruit_type": [
+      "berry"
+    ],
+    "odor": [
+      "none"
+    ],
+    "bark_texture": [
+      "smooth"
+    ],
+    "slash_color": [
+      "orange"
+    ],
+    "leaf_shape": [
+      "elliptic"
+    ],
+    "leaf_apex": [
+      "acuminate"
+    ],
+    "leaf_base": [
+      "cuneate"
+    ],
+    "leaf_indumentum": [
+      "glabrous"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      21,
+      31
+    ],
+    "dbh_cm": [
+      23,
+      61
+    ],
+    "leaf_length_cm": [
+      9.0,
+      15.0
+    ],
+    "leaf_width_cm": [
+      3.4,
+      5.6
+    ],
+    "secondary_vein_pairs": [
+      36,
+      40
+    ],
+    "petiole_length_mm": [
+      7,
+      11
+    ],
+    "fruit_length_cm": [
+      2.5,
+      3.4
+    ],
+    "fruit_width_cm": [
+      1.7,
+      2.3
+    ]
+  },
+  "similar": [],
+  "ecology": {
+    "habitat": [
+      "slope"
+    ],
+    "altitude_m": [
+      25,
+      180
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      12,
+      1
+    ],
+    "fruiting": [
+      4,
+      5,
+      6
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.17,
+        "lon": -53.25,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": 4.28,
+        "lon": -52.8,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "1003",
+      "date": "2026-01-01",
+      "herbarium": "CAY",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-micropholis-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 72
+    },
+    {
+      "src": "photos/demo-micropholis-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 72
+    },
+    {
+      "src": "photos/demo-micropholis-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-micropholis-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-micropholis-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 140
+    }
+  ],
+  "references": [],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-11-30",
+  "updated": "2026-11-30"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Commentaire de photo Morpho / Morpho photo comment",
+  "description": "Un fichier par commentaire : data/comments/<species>/<id>.json",
+  "type": "object",
+  "required": ["id", "species", "photo", "author", "date", "text"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^\\d{14}-[a-z0-9]{4,8}$", "description": "Date et heure UTC, puis 4 à 8 caractères au hasard. Identique au nom du fichier / Same as the file name" },
+    "species": { "type": "string", "description": "id de la fiche / record id" },
+    "photo": { "type": "string", "description": "« src » (ou « iiif ») de la photo, tel qu'écrit dans la fiche / as written in the record" },
+    "x": { "type": "number", "minimum": 0, "maximum": 1, "description": "Repère : position horizontale, 0 = gauche, 1 = droite" },
+    "y": { "type": "number", "minimum": 0, "maximum": 1, "description": "Repère : position verticale, 0 = haut, 1 = bas" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "lang": { "enum": ["fr", "pt", "es", "en"] },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "reply_to": { "type": "string", "description": "id du commentaire auquel on répond / id of the comment replied to" }
+  },
+  "dependencies": { "x": ["y"], "y": ["x"] },
+  "additionalProperties": false
+}

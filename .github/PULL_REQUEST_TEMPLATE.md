@@ -1,0 +1,4 @@
+- [ ] J’accepte la publication sous licence CC BY 4.0 · I agree to publication under CC BY 4.0
+- [ ] Les textes et photos sont les miens, ou j’ai l’accord de leurs auteurs · Texts and photos are mine, or I have their authors’ permission
+- [ ] Coordonnées arrondies pour les espèces sensibles · Coordinates rounded for sensitive species
+- [ ] Spécimen ou source indiqués · Voucher or source given

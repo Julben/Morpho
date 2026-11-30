@@ -1,0 +1,25 @@
+{
+  "orders": {
+    "Achariaceae": "Malpighiales", "Anacardiaceae": "Sapindales", "Annonaceae": "Magnoliales", "Apocynaceae": "Gentianales",
+    "Aquifoliaceae": "Aquifoliales", "Araliaceae": "Apiales", "Arecaceae": "Arecales", "Bignoniaceae": "Lamiales",
+    "Boraginaceae": "Boraginales", "Burseraceae": "Sapindales", "Calophyllaceae": "Malpighiales", "Cannabaceae": "Rosales",
+    "Capparaceae": "Brassicales", "Cardiopteridaceae": "Aquifoliales", "Caryocaraceae": "Malpighiales", "Celastraceae": "Celastrales",
+    "Chrysobalanaceae": "Malpighiales", "Clusiaceae": "Malpighiales", "Combretaceae": "Myrtales", 
+    "Dichapetalaceae": "Malpighiales", "Ebenaceae": "Ericales", "Elaeocarpaceae": "Oxalidales", 
+    "Erythroxylaceae": "Malpighiales", "Euphorbiaceae": "Malpighiales", "Fabaceae": "Fabales", "Goupiaceae": "Malpighiales",
+    "Humiriaceae": "Malpighiales", "Hypericaceae": "Malpighiales", "Icacinaceae": "Icacinales", "Ixonanthaceae": "Malpighiales",
+    "Lacistemataceae": "Malpighiales", "Lamiaceae": "Lamiales", "Lauraceae": "Laurales", "Lecythidaceae": "Ericales",
+    "Linaceae": "Malpighiales", "Malpighiaceae": "Malpighiales", "Malvaceae": "Malvales", "Melastomataceae": "Myrtales",
+    "Meliaceae": "Sapindales", "Moraceae": "Rosales", "Myristicaceae": "Magnoliales", "Myrtaceae": "Myrtales",
+    "Nyctaginaceae": "Caryophyllales", "Ochnaceae": "Malpighiales", "Olacaceae": "Santalales", "Opiliaceae": "Santalales",
+    "Pentaphylacaceae": "Ericales", "Peraceae": "Malpighiales", "Phyllanthaceae": "Malpighiales", "Picramniaceae": "Picramniales",
+    "Polygalaceae": "Fabales", "Polygonaceae": "Caryophyllales", "Primulaceae": "Ericales", "Proteaceae": "Proteales",
+    "Putranjivaceae": "Malpighiales", "Rhabdodendraceae": "Caryophyllales", "Rhamnaceae": "Rosales",
+    "Rhizophoraceae": "Malpighiales", "Rosaceae": "Rosales", "Rubiaceae": "Gentianales", "Rutaceae": "Sapindales",
+    "Sabiaceae": "Proteales", "Salicaceae": "Malpighiales", "Sapindaceae": "Sapindales", "Sapotaceae": "Ericales",
+    "Simaroubaceae": "Sapindales", "Siparunaceae": "Laurales", "Solanaceae": "Solanales", "Stemonuraceae": "Aquifoliales",
+    "Styracaceae": "Ericales", "Symplocaceae": "Ericales", "Trigoniaceae": "Malpighiales", "Ulmaceae": "Rosales",
+    "Urticaceae": "Rosales", "Verbenaceae": "Lamiales", "Violaceae": "Malpighiales", "Vochysiaceae": "Myrtales"
+  },
+  "notes": {}
+}

@@ -1,0 +1,1 @@
+{ "json.schemas": [{ "fileMatch": ["/data/species/*.json"], "url": "./schema/species.schema.json" }, { "fileMatch": ["/data/comments/**/*.json"], "url": "./schema/comment.schema.json" }] }

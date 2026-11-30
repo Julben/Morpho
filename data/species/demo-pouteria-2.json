@@ -1,0 +1,261 @@
+{
+  "id": "demo-pouteria-2",
+  "demo": true,
+  "family": "Sapotaceae",
+  "genus": "Pouteria",
+  "species": "sp. DEMO-2",
+  "status": "undescribed",
+  "codes": [
+    "DEMO-002"
+  ],
+  "vernacular": [
+    {
+      "name": "nom-démo-2",
+      "language": "fr"
+    }
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "canopy"
+    ],
+    "trunk_base": [
+      "buttressed"
+    ],
+    "exudate": [
+      "white_latex"
+    ],
+    "stipules": [
+      "absent"
+    ],
+    "leaf_arrangement": [
+      "spiral"
+    ],
+    "leaf_type": [
+      "simple"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "eucamptodromous"
+    ],
+    "inflorescence_position": [
+      "axillary",
+      "ramiflorous"
+    ],
+    "inflorescence_type": [
+      "fascicle"
+    ],
+    "flower_color": [
+      "green"
+    ],
+    "fruit_type": [
+      "berry"
+    ],
+    "odor": [
+      "none"
+    ],
+    "bark_texture": [
+      "fissured"
+    ],
+    "slash_color": [
+      "orange"
+    ],
+    "leaf_shape": [
+      "obovate"
+    ],
+    "leaf_apex": [
+      "acute"
+    ],
+    "leaf_base": [
+      "cuneate"
+    ],
+    "leaf_indumentum": [
+      "sericeous"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      19,
+      29
+    ],
+    "dbh_cm": [
+      21,
+      57
+    ],
+    "leaf_length_cm": [
+      18.8,
+      31.2
+    ],
+    "leaf_width_cm": [
+      6.4,
+      10.6
+    ],
+    "secondary_vein_pairs": [
+      17,
+      21
+    ],
+    "petiole_length_mm": [
+      16,
+      24
+    ],
+    "fruit_length_cm": [
+      5.5,
+      7.5
+    ],
+    "fruit_width_cm": [
+      5.1,
+      6.9
+    ]
+  },
+  "similar": [
+    {
+      "id": "demo-pouteria-1",
+      "difference": {
+        "fr": "Limbe de 18 cm en moyenne, contre 25 cm ici ; 14 paires de nervures, contre 19.",
+        "pt": "Lâmina com 18 cm em média, contra 25 cm aqui; 14 pares de nervuras, contra 19.",
+        "es": "Lámina de 18 cm en promedio, frente a 25 cm aquí; 14 pares de nervios, frente a 19.",
+        "en": "Blade 18 cm on average, versus 25 cm here; 14 vein pairs, versus 19."
+      }
+    },
+    {
+      "id": "demo-pouteria-3",
+      "difference": {
+        "fr": "Limbe de 11 cm en moyenne, contre 25 cm ici ; 10 paires de nervures, contre 19.",
+        "pt": "Lâmina com 11 cm em média, contra 25 cm aqui; 10 pares de nervuras, contra 19.",
+        "es": "Lámina de 11 cm en promedio, frente a 25 cm aquí; 10 pares de nervios, frente a 19.",
+        "en": "Blade 11 cm on average, versus 25 cm here; 10 vein pairs, versus 19."
+      }
+    }
+  ],
+  "ecology": {
+    "habitat": [
+      "bottomland"
+    ],
+    "altitude_m": [
+      15,
+      140
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      10,
+      11
+    ],
+    "fruiting": [
+      2,
+      3,
+      4
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.31,
+        "lon": -52.71,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": 4.22,
+        "lon": -53.25,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "1001",
+      "date": "2026-01-01",
+      "herbarium": "CAY",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-pouteria-2/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 34
+    },
+    {
+      "src": "photos/demo-pouteria-2/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 34
+    },
+    {
+      "src": "photos/demo-pouteria-2/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-pouteria-2/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-pouteria-2/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 75
+    }
+  ],
+  "references": [],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-11-30",
+  "updated": "2026-11-30"
+}
