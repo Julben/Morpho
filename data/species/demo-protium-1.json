@@ -1,6 +1,5 @@
 {
   "id": "demo-protium-1",
-  "demo": true,
   "family": "Burseraceae",
   "genus": "Protium",
   "species": "sp. DEMO-1",
@@ -8,6 +7,70 @@
   "codes": [
     "DEMO-009"
   ],
+  "photos": [
+    {
+      "src": "photos/demo-protium-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-protium-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 170
+    }
+  ],
+  "demo": true,
   "vernacular": [
     {
       "name": "nom-démo-9",
@@ -55,7 +118,8 @@
       "panicle"
     ],
     "flower_color": [
-      "green"
+      "green",
+      "white"
     ],
     "fruit_type": [
       "drupe"
@@ -179,70 +243,6 @@
       "locality": "Localité fictive"
     }
   ],
-  "photos": [
-    {
-      "src": "photos/demo-protium-1/leaf-upper.jpg",
-      "organ": "leaf_upper",
-      "author": "Morpho (démo)",
-      "license": "CC0 1.0",
-      "caption": {
-        "fr": "Illustration générée, sans valeur scientifique",
-        "pt": "Ilustração gerada, sem valor científico",
-        "es": "Ilustración generada, sin valor científico",
-        "en": "Generated illustration, no scientific value"
-      }
-    },
-    {
-      "src": "photos/demo-protium-1/leaf-lower.jpg",
-      "organ": "leaf_lower",
-      "author": "Morpho (démo)",
-      "license": "CC0 1.0",
-      "caption": {
-        "fr": "Illustration générée, sans valeur scientifique",
-        "pt": "Ilustração gerada, sem valor científico",
-        "es": "Ilustración generada, sin valor científico",
-        "en": "Generated illustration, no scientific value"
-      }
-    },
-    {
-      "src": "photos/demo-protium-1/bark.jpg",
-      "organ": "bark",
-      "author": "Morpho (démo)",
-      "license": "CC0 1.0",
-      "caption": {
-        "fr": "Illustration générée, sans valeur scientifique",
-        "pt": "Ilustração gerada, sem valor científico",
-        "es": "Ilustración generada, sin valor científico",
-        "en": "Generated illustration, no scientific value"
-      }
-    },
-    {
-      "src": "photos/demo-protium-1/slash.jpg",
-      "organ": "slash",
-      "author": "Morpho (démo)",
-      "license": "CC0 1.0",
-      "caption": {
-        "fr": "Illustration générée, sans valeur scientifique",
-        "pt": "Ilustração gerada, sem valor científico",
-        "es": "Ilustración generada, sin valor científico",
-        "en": "Generated illustration, no scientific value"
-      }
-    },
-    {
-      "src": "photos/demo-protium-1/fruit.jpg",
-      "organ": "fruit",
-      "author": "Morpho (démo)",
-      "license": "CC0 1.0",
-      "caption": {
-        "fr": "Illustration générée, sans valeur scientifique",
-        "pt": "Ilustração gerada, sem valor científico",
-        "es": "Ilustración generada, sin valor científico",
-        "en": "Generated illustration, no scientific value"
-      },
-      "px_per_cm": 170
-    }
-  ],
-  "references": [],
   "contributors": [
     {
       "name": "Morpho (démo)"
