@@ -18,15 +18,6 @@ Double-cliquez sur `lancer.bat` (Windows, rien à installer). L’application s�
 
 Si deux personnes ont modifié la même fiche, la seconde version est envoyée dans une branche `a-verifier/…` que le responsable relit sur GitHub. Les commentaires, eux, sont toujours publiés.
 
-### Mettre le projet sur GitHub (une seule fois, par le responsable)
-1. Créez un dépôt **vide** sur GitHub (sans README ni licence).
-2. Dans Morpho, cliquez sur **Publier** et collez l’adresse du dépôt.
-3. Sur GitHub, *Settings › Pages* : choisissez **Source : GitHub Actions**.
-4. *Settings › Collaborators* : invitez les personnes qui publieront. Chacune a besoin d’un compte GitHub.
-5. Envoyez-leur le lien du site : la page *Contribuer* propose l’installateur Windows (il ajoute Git si besoin).
-
-Chaque publication est vérifiée automatiquement, puis le site est mis à jour. « Publier » n’envoie que `data/species`, `data/comments` et `photos` ; les modifications du code se publient avec git. Les auteurs apparaissent sous le nom qu’ils saisissent, sans adresse e-mail.
-
 ### Ajouter une espèce
 - **Dans Morpho** : page *Contribuer*, puis *Enregistrer la fiche*.
 - **Depuis le site public, sans installer** : la même page prépare une archive à déposer sur GitHub.
