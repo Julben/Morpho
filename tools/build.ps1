@@ -26,11 +26,34 @@ $habitats = Get-Keys $vocab.habitat
 $iucn = Get-Keys $vocab.iucn
 $descKeys = Get-Keys $vocab.description
 
-$files = @(Get-ChildItem -Path (Join-Path $root 'data/species') -Filter '*.json' -File | Sort-Object Name)
-$schema = Join-Path $root 'schema/species.schema.json'
+# Référentiels : data/referentials/<id>.json, un fichier par référentiel.
 $testJson = Get-Command Test-Json -ErrorAction SilentlyContinue
 $canSchema = $testJson -and $testJson.Parameters.ContainsKey('SchemaFile')
+function Test-Schema([string]$raw, [string]$name, [string]$file) {
+  if (-not $canSchema) { return }
+  $schemaErr = $null
+  if (-not (Test-Json -Json $raw -SchemaFile (Join-Path $root "schema/$file.schema.json") -ErrorVariable schemaErr -ErrorAction SilentlyContinue)) { foreach ($x in $schemaErr) { $errors.Add("$name : $($x.Exception.Message)") } }
+}
+function Get-DataFiles([string]$rel) { $p = Join-Path $root $rel; if (Test-Path $p) { @(Get-ChildItem -Path $p -Filter '*.json' -File | Sort-Object Name) } else { @() } }
+$defaultRef = (Read-Utf8 (Join-Path $root 'data/config.json') | ConvertFrom-Json).defaultReferential
+$refIds = New-Object System.Collections.Generic.List[string]
+$refParts = New-Object System.Collections.Generic.List[string]
+foreach ($f in @(Get-DataFiles 'data/referentials')) {
+  $name = "referentials/$($f.Name)"
+  $raw = Read-Utf8 $f.FullName
+  try { $r = $raw | ConvertFrom-Json } catch { $errors.Add("$name : JSON invalide / invalid JSON - $($_.Exception.Message)"); continue }
+  $before = $errors.Count
+  Test-Schema $raw $name 'referential'
+  if ([string]::IsNullOrWhiteSpace([string]$r.name)) { $errors.Add("$name : champ obligatoire manquant / missing required field 'name'") }
+  if ("$($r.id).json" -cne $f.Name -or $r.id -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$' -or $r.id -eq 'all') { $errors.Add("$name : id '$($r.id)' incorrect, ou différent du nom du fichier / invalid id, or not the file name") }
+  if ($errors.Count -eq $before) { $refIds.Add($r.id); $refParts.Add($raw.Trim()) }
+}
+if ($refIds -cnotcontains $defaultRef) { $errors.Add("config.json : defaultReferential '$defaultRef' inconnu / unknown. [$($refIds -join ', ')]") }
+
+$files = @(Get-ChildItem -Path (Join-Path $root 'data/species') -Filter '*.json' -File | Sort-Object Name)
 $ids = @{}
+$refOf = @{}
+$names = @{}
 $parts = New-Object System.Collections.Generic.List[string]
 $photoRefs = @{}
 $comments = New-Object System.Collections.Generic.List[string]
@@ -42,10 +65,12 @@ foreach ($f in $files) {
   try { $s = $raw | ConvertFrom-Json } catch { $errors.Add("$name : JSON invalide / invalid JSON - $($_.Exception.Message)"); continue }
   $before = $errors.Count
 
-  if ($canSchema) {
-    $schemaErr = $null
-    if (-not (Test-Json -Json $raw -SchemaFile $schema -ErrorVariable schemaErr -ErrorAction SilentlyContinue)) { foreach ($x in $schemaErr) { $errors.Add("$name : $($x.Exception.Message)") } }
-  }
+  Test-Schema $raw $name 'species'
+  $ref = if ($s.referential) { [string]$s.referential } else { [string]$defaultRef }
+  if ($refIds -cnotcontains $ref) { $errors.Add("$name : référentiel inconnu / unknown reference list '$ref'. [$($refIds -join ', ')]") }
+  if ($s.id) { $refOf["$($s.id)"] = $ref }
+  $full = "$ref|$($s.family)|$($s.genus) $($s.species)"
+  if ($names.ContainsKey($full)) { $warnings.Add("$name : même nom que / same name as $($names[$full])") } else { $names[$full] = $name }
   foreach ($k in 'id', 'family', 'genus', 'species', 'status') {
     if ([string]::IsNullOrWhiteSpace([string]$s.$k)) { $errors.Add("$name : champ obligatoire manquant / missing required field '$k'") }
   }
@@ -109,7 +134,6 @@ foreach ($f in $files) {
 foreach ($x in $similar) { if (-not $ids.ContainsKey($x[1])) { $warnings.Add("$($x[0]) : espèce proche inconnue / unknown similar species '$($x[1])'") } }
 
 # Commentaires de photos : data/comments/<espèce>/<id>.json, un fichier par commentaire.
-$commentSchema = Join-Path $root 'schema/comment.schema.json'
 $commentRoot = Join-Path $root 'data/comments'
 $commentFiles = @()
 if (Test-Path $commentRoot) { $commentFiles = @(Get-ChildItem -Path $commentRoot -Filter '*.json' -File -Recurse | Sort-Object FullName) }
@@ -121,10 +145,7 @@ foreach ($f in $commentFiles) {
   $raw = Read-Utf8 $f.FullName
   try { $c = $raw | ConvertFrom-Json } catch { $errors.Add("$name : JSON invalide / invalid JSON - $($_.Exception.Message)"); continue }
   $before = $errors.Count
-  if ($canSchema) {
-    $schemaErr = $null
-    if (-not (Test-Json -Json $raw -SchemaFile $commentSchema -ErrorVariable schemaErr -ErrorAction SilentlyContinue)) { foreach ($x in $schemaErr) { $errors.Add("$name : $($x.Exception.Message)") } }
-  }
+  Test-Schema $raw $name 'comment'
   foreach ($k in 'id', 'species', 'photo', 'author', 'date', 'text') { if ([string]::IsNullOrWhiteSpace([string]$c.$k)) { $errors.Add("$name : champ obligatoire manquant / missing required field '$k'") } }
   if ("$($c.id).json" -cne $f.Name) { $errors.Add("$name : l'id '$($c.id)' doit correspondre au nom du fichier / id must match file name") }
   if ($c.species -cne $folder) { $errors.Add("$name : 'species' doit correspondre au dossier / must match the folder ('$folder')") }
@@ -135,6 +156,25 @@ foreach ($f in $commentFiles) {
   if ($errors.Count -eq $before) { $comments.Add($raw.Trim()) }
 }
 foreach ($x in $replies) { if ($commentIds[$x[1]] -cne $x[2]) { $warnings.Add("$($x[0]) : reply_to '$($x[1])' introuvable sur cette photo / not found on this photo") } }
+
+# Correspondances entre référentiels : data/links/<id>.json, un fichier par correspondance.
+$links = New-Object System.Collections.Generic.List[string]
+$linkFiles = @(Get-DataFiles 'data/links')
+foreach ($f in $linkFiles) {
+  $name = "links/$($f.Name)"
+  $raw = Read-Utf8 $f.FullName
+  try { $l = $raw | ConvertFrom-Json } catch { $errors.Add("$name : JSON invalide / invalid JSON - $($_.Exception.Message)"); continue }
+  $before = $errors.Count
+  Test-Schema $raw $name 'link'
+  foreach ($k in 'id', 'a', 'b', 'certainty', 'author', 'date') { if ([string]::IsNullOrWhiteSpace([string]$l.$k)) { $errors.Add("$name : champ obligatoire manquant / missing required field '$k'") } }
+  if ("$($l.id).json" -cne $f.Name) { $errors.Add("$name : l'id '$($l.id)' doit correspondre au nom du fichier / id must match file name") }
+  if ('confirmed', 'probable' -cnotcontains $l.certainty) { $errors.Add("$name : certainty '$($l.certainty)' inconnu / unknown. [confirmed, probable]") }
+  # Fiche supprimée ou déplacée : la correspondance est conservée mais n'est plus affichée.
+  $missing = @($l.a, $l.b | Where-Object { $_ -and -not $refOf.ContainsKey("$_") })
+  if ($missing) { $warnings.Add("$name : fiche introuvable, correspondance non affichée / record not found, match not shown '$($missing -join ', ')'") }
+  elseif ($l.a -and $l.b -and $refOf["$($l.a)"] -ceq $refOf["$($l.b)"]) { $warnings.Add("$name : les deux fiches sont dans le même référentiel, correspondance non affichée / both records are in the same reference list, match not shown") }
+  if ($errors.Count -eq $before) { $links.Add($raw.Trim()) }
+}
 
 if ($Thumbs) {
   $magick = Get-Command magick, convert -CommandType Application -ErrorAction SilentlyContinue | Where-Object { $_.Source -notmatch 'system32' } | Select-Object -First 1
@@ -154,9 +194,9 @@ $stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
 $errJson = '[]'
 if ($errors.Count) { $errJson = ConvertTo-Json -InputObject @($errors) -Compress }
 $head = '{"generated":"' + $stamp + '","thumbs":' + ([bool]$Thumbs).ToString().ToLower() + ',"errors":' + $errJson + ',"species":['
-[IO.File]::WriteAllText((Join-Path $root 'data/bundle.json'), ($head + "`n" + ($parts -join ",`n") + "`n],`"comments`":[`n" + ($comments -join ",`n") + "`n]}"), $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'data/bundle.json'), ($head + "`n" + ($parts -join ",`n") + "`n],`"comments`":[`n" + ($comments -join ",`n") + "`n],`"referentials`":[`n" + ($refParts -join ",`n") + "`n],`"links`":[`n" + ($links -join ",`n") + "`n]}"), $utf8)
 
 foreach ($w in $warnings) { Write-Host "  ! $w" -ForegroundColor Yellow }
 foreach ($e in $errors) { Write-Host "  x $e" -ForegroundColor Red }
-Write-Host "$($parts.Count) / $($files.Count) fiches valides / valid records - $($comments.Count) / $($commentFiles.Count) commentaires / comments - $($errors.Count) erreur(s), $($warnings.Count) avertissement(s)"
+Write-Host "$($parts.Count) / $($files.Count) fiches valides / valid records - $($comments.Count) / $($commentFiles.Count) commentaires / comments - $($refParts.Count) référentiels / reference lists - $($links.Count) / $($linkFiles.Count) correspondances / matches - $($errors.Count) erreur(s), $($warnings.Count) avertissement(s)"
 if ($errors.Count) { exit 1 } else { exit 0 }

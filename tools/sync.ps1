@@ -1,8 +1,8 @@
 ﻿# Enregistrement et publication (git). Chargé par serve.ps1, qui définit $root et $shell.
-# Seuls data/species, data/comments et photos sont publiés : jamais le code.
+# Seules les données ci-dessous et les photos sont publiées : jamais le code.
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$dataPaths = 'data/species', 'data/comments', 'photos'
+$dataPaths = 'data/species', 'data/comments', 'data/links', 'data/referentials', 'photos'
 
 function Find-Git {
   $cmd = Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -103,12 +103,14 @@ function Publish-Changes([string]$name) {
   $add = if ($first) { Invoke-Git @('add', '-A') } elseif ($paths) { Invoke-Git (@('add', '-A', '--') + $paths) } else { @{ code = 0 } }
   if ($add.code -ne 0) { return New-Fail 'other' $add.err }
   # --only limite le commit aux données, même si du code est déjà indexé.
-  $staged = @((Invoke-Git @('diff', '--cached', '--name-only')).out -split "`n" | Where-Object { $_ -and ($first -or $_ -match '^(data/species|data/comments|photos)/') })
+  $staged = @((Invoke-Git @('diff', '--cached', '--name-only')).out -split "`n" | Where-Object { $_ -and ($first -or $_ -match '^(data/(species|comments|links|referentials)|photos)/') })
   if ($staged.Count) {
     $nc = @($staged | Where-Object { $_ -like 'data/comments/*' }).Count
     $ns = @($staged | Where-Object { $_ -like 'data/species/*' }).Count
     $np = @($staged | Where-Object { $_ -like 'photos/*' }).Count
-    $msg = if ($first) { 'Morpho' } else { "${name} : $ns fiche(s), $nc commentaire(s), $np photo(s)" }
+    $nl = @($staged | Where-Object { $_ -like 'data/links/*' }).Count
+    $nr = @($staged | Where-Object { $_ -like 'data/referentials/*' }).Count
+    $msg = if ($first) { 'Morpho' } else { "${name} : $ns fiche(s), $nc commentaire(s), $np photo(s)$(if ($nl) { ", $nl correspondance(s)" })$(if ($nr) { ", $nr référentiel(s)" })" }
     $commit = if ($first) { Invoke-Git @('commit', '-F', '-') $msg 60 $who } else { Invoke-Git (@('commit', '-F', '-', '--only', '--') + $paths) $msg 60 $who }
     if ($commit.code -ne 0) { return New-Fail 'other' ($commit.err + $commit.out) }
   }
@@ -147,10 +149,10 @@ function Save-Conflict([string]$name, [string]$branch) {
   $side = "a-verifier/$slug-$((Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss'))"
   $push = Invoke-Git @('push', 'origin', "HEAD:refs/heads/$side") -Timeout 280
   if ($push.code -ne 0) { return New-Fail (Get-ErrorCode $push.err) $push.err }
-  # Les nouveaux commentaires ne peuvent pas entrer en conflit : ils sont publiés quand même.
+  # Les nouveaux commentaires et correspondances ne peuvent pas entrer en conflit : ils sont publiés quand même.
   $mine = (Invoke-Git @('rev-parse', 'HEAD')).out
   $base = (Invoke-Git @('merge-base', 'HEAD', "origin/$branch")).out
-  $added = @((Invoke-Git @('diff', '--name-only', '--diff-filter=A', $base, $mine, '--', 'data/comments')).out -split "`n" | Where-Object { $_ })
+  $added = @((Invoke-Git @('diff', '--name-only', '--diff-filter=A', $base, $mine, '--', 'data/comments', 'data/links')).out -split "`n" | Where-Object { $_ })
   $r = Invoke-Git @('reset', '--keep', "origin/$branch")
   if ($r.code -ne 0) { return New-Fail 'other' $r.err }
   for ($i = 0; $i -lt $added.Count; $i += 40) { Invoke-Git (@('checkout', $mine, '--') + @($added[$i..([math]::Min($i + 39, $added.Count - 1))])) | Out-Null }
@@ -203,6 +205,23 @@ function Invoke-Api([string]$action, $query, [byte[]]$body) {
       $path = Join-Path $root $rel
       if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
       return @{ ok = $true; code = 'deleted' }
+    }
+    'link' {
+      if ($query['id'] -cnotmatch $reComment) { return New-Fail 'badname' }
+      return Save-Text "data/links/$($query['id']).json" $body
+    }
+    # Une correspondance se révise : elle peut être retirée même publiée, l'historique la conserve.
+    'link-delete' {
+      if ($query['id'] -cnotmatch $reComment) { return New-Fail 'badname' }
+      $path = Join-Path $root "data/links/$($query['id']).json"
+      if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+      return @{ ok = $true; code = 'deleted' }
+    }
+    'referential' {
+      if ($query['id'] -cnotmatch $reId -or $query['id'] -eq 'all') { return New-Fail 'badname' }
+      $rel = "data/referentials/$($query['id']).json"
+      if (Test-Path -LiteralPath (Join-Path $root $rel)) { return New-Fail 'exists' }
+      return Save-Text $rel $body
     }
     'species' {
       if ($query['id'] -cnotmatch $reId) { return New-Fail 'badname' }

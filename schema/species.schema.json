@@ -12,6 +12,7 @@
   },
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Identique au nom du fichier / Same as the file name" },
+    "referential": { "type": "string", "description": "id du référentiel (data/referentials) ; si absent, celui de data/config.json / reference list id; if missing, the one in data/config.json" },
     "demo": { "type": "boolean" },
     "family": { "type": "string" }, "genus": { "type": "string", "pattern": "^[A-Z]" }, "species": { "type": "string", "description": "Épithète ou code : « sp. A », « cf. guianensis »" },
     "authority": { "type": "string" },

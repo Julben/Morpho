@@ -1,8 +1,8 @@
 import { h, icon, norm, replace, s, storage } from '../util.js';
 import { t } from '../i18n.js';
-import { cover, db, fullName, label, searchText, statusLabel, thumbUrl, traitValue, tree } from '../store.js';
-
-import { speciesCard, taxonHref } from '../parts.js';
+import { ALL, cover, currentRef, db, fullName, inRef, isLinked, label, linksOf, multiRef, refName, searchText, setRef, statusLabel, thumbUrl, traitValue, tree, validRef } from '../store.js';
+import { linkedKey, linkedTitle, speciesCard, taxonHref } from '../parts.js';
+import { refBar, refHref } from '../links.js';
 
 const VIEWS = ['tree', 'circle', 'gallery'];
 const FACETS = ['leaf_type', 'leaf_arrangement', 'exudate', 'bark_texture', 'slash_color', 'trunk_base', 'stipules', 'leaf_apex', 'leaf_indumentum', 'fruit_type', 'odor', 'growth_form'];
@@ -12,10 +12,15 @@ export default function explore(app, ctx) {
   const filters = storage.get('filters', {});
   const collapsed = new Set(storage.get('collapsed', []));
   let text = '';
+  if (validRef(ctx.query.get('ref'))) setRef(ctx.query.get('ref'));
+  let ref = currentRef();
+  const scope = () => inRef(ref);
+  if (multiRef()) document.title = `${ref === ALL ? t('allRefs') : refName(ref)} · ${db.config.name}`;
   app.className = 'explore';
 
   const matches = (sp, skip) => Object.entries(filters).every(([k, vals]) => {
     if (k === skip || !vals.length) return true;
+    if (k === 'linked') return vals.includes(String(isLinked(sp)));
     if (k === 'status' || k === 'family') return vals.includes(sp[k]);
     return vals.some((v) => (sp.traits?.[k] || []).includes(v));
   }) && norm(text).split(/\s+/).every((w) => searchText(sp).includes(w));
@@ -23,6 +28,7 @@ export default function explore(app, ctx) {
   const panel = h('aside', { class: 'filters', 'aria-label': t('filters') });
   const stage = h('div', { class: 'stage' });
   const head = h('div', { class: 'stage-head' });
+  const bar = h('div', {});
   let redraw = null;
 
   function toggleFilter(k, v) {
@@ -34,28 +40,30 @@ export default function explore(app, ctx) {
   }
 
   function facet(key, title, values, name, get) {
-    const rows = values.map((v) => ({ v, n: db.species.filter((sp) => matches(sp, key) && get(sp).includes(v)).length, on: (filters[key] || []).includes(v) }))
-      .filter((r) => r.on || db.species.some((sp) => get(sp).includes(r.v)));
+    const rows = values.map((v) => ({ v, n: scope().filter((sp) => matches(sp, key) && get(sp).includes(v)).length, on: (filters[key] || []).includes(v) }))
+      .filter((r) => r.on || scope().some((sp) => get(sp).includes(r.v)));
     if (rows.length < 2 && !rows.some((r) => r.on)) return null;
-    return h('details', { open: key === 'status' || key === 'family' || rows.some((r) => r.on) || openFacets.has(key), ontoggle: (e) => { openFacets[e.target.open ? 'add' : 'delete'](key); } },
+    return h('details', { open: key === 'status' || key === 'linked' || key === 'family' || rows.some((r) => r.on) || openFacets.has(key), ontoggle: (e) => { openFacets[e.target.open ? 'add' : 'delete'](key); } },
       h('summary', {}, title), rows.map((r) => h('label', { class: ['facet', !r.n && !r.on && 'off'] },
         h('input', { type: 'checkbox', checked: r.on, onchange: () => toggleFilter(key, r.v) }), h('span', {}, name(r.v)), h('span', { class: 'count' }, r.n))));
   }
   const openFacets = new Set();
 
   function drawPanel() {
-    const families = [...new Set(db.species.map((sp) => sp.family))].sort();
+    const families = [...new Set(scope().map((sp) => sp.family))].sort();
     const active = Object.keys(filters).length;
     replace(panel,
       h('div', { class: 'filters-head' }, h('h2', {}, t('filters')), active ? h('button', { type: 'button', class: 'link', onclick: () => { for (const k in filters) delete filters[k]; storage.set('filters', filters); drawPanel(); draw(); } }, t('clear')) : null),
       facet('status', t('status'), Object.keys(db.vocab.status), statusLabel, (sp) => [sp.status]),
+      multiRef() ? facet('linked', t('facetLinked'), ['true', 'false'], (v) => t(v === 'true' ? 'linkedYes' : 'linkedNo'), (sp) => [String(isLinked(sp))]) : null,
       facet('family', t('family'), families, (f) => f, (sp) => [sp.family]),
       FACETS.map((k) => facet(k, label(db.vocab.traits[k].label), Object.keys(db.vocab.traits[k].values), (v) => traitValue(k, v), (sp) => sp.traits?.[k] || [])),
     );
   }
 
   function draw() {
-    const list = db.species.filter((sp) => matches(sp));
+    const list = scope().filter((sp) => matches(sp));
+    replace(bar, refBar(ref, choose));
     const data = tree(list);
     const genera = data.reduce((n, f) => n + f.children.length, 0);
     const input = head.querySelector('input');
@@ -72,16 +80,28 @@ export default function explore(app, ctx) {
     if (focused) head.querySelector('input')?.focus();
     redraw = null;
     stage.className = 'stage view-' + view;
-    if (!list.length) return replace(stage, h('p', { class: 'empty' }, t(db.species.length ? 'noMatch' : 'noData')));
-    if (view === 'gallery') return replace(stage, h('div', { class: 'cards' }, list.map(speciesCard)));
+    if (!list.length) return replace(stage, h('p', { class: 'empty' }, t(scope().length ? 'noMatch' : 'noData')));
+    const key = list.some(isLinked) ? linkedKey() : null;
+    if (view === 'gallery') return replace(stage, key, h('div', { class: 'cards' }, list.map((sp) => speciesCard(sp, ref === ALL))));
     if (view === 'circle') return drawCircle(stage, data, collapsed, toggle);
-    redraw = () => drawTree(stage, data, collapsed, toggle);
+    redraw = () => { drawTree(stage, data, collapsed, toggle, ref === ALL); if (key) stage.prepend(key); };
     redraw();
   }
   const save = () => storage.set('collapsed', [...collapsed]);
   function toggle(key) { collapsed.has(key) ? collapsed.delete(key) : collapsed.add(key); save(); draw(); }
 
-  replace(app, panel, h('section', { class: 'explore-main' }, head, stage));
+  function choose(next) {
+    ref = next;
+    setRef(next);
+    // Une famille absente du nouveau référentiel ne doit pas laisser une page vide.
+    const families = new Set(scope().map((sp) => sp.family));
+    if (filters.family) { filters.family = filters.family.filter((f) => families.has(f)); if (!filters.family.length) delete filters.family; storage.set('filters', filters); }
+    history.replaceState(null, '', refHref(next));
+    document.title = `${next === ALL ? t('allRefs') : refName(next)} · ${db.config.name}`;
+    drawPanel(); draw();
+  }
+
+  replace(app, panel, h('section', { class: 'explore-main' }, bar, head, stage));
   drawPanel();
   draw();
   let width = stage.clientWidth;
@@ -103,8 +123,10 @@ function nodeToggle(n, collapsed, toggle, attrs) {
   s('circle', { r: 15, class: 'hit' }), s('circle', { r: 5.5, class: open ? 'dot' : 'dot closed' }));
 }
 
+const linkMark = (sp) => (isLinked(sp) ? s('tspan', { class: 'linked' }, '  ⇄ ', [...new Set(linksOf(sp).map((x) => refName(x.other.referential)))].join(', ')) : null);
+
 // --- Dendrogramme horizontal
-function drawTree(stage, data, collapsed, toggle) {
+function drawTree(stage, data, collapsed, toggle, showRef) {
   const W = Math.max(stage.clientWidth - 2, 720);
   const x = [14, Math.min(96, W * 0.06), W * 0.34, W * 0.6];
   const links = s('g', { class: 'links' });
@@ -137,8 +159,8 @@ function drawTree(stage, data, collapsed, toggle) {
         s('rect', { x: nx - 4, y: n.y - ROW / 2 + 1, width: W - nx, height: ROW - 2, rx: 6, class: 'tip-bg' }),
         s('circle', { cx: nx + 8, cy: n.y, r: 5, class: 'st-' + n.sp.status }, s('title', {}, statusLabel(n.sp.status))),
         p ? s('image', { href: thumbUrl(p), x: nx + 24, y: n.y - 18, width: 48, height: 36, preserveAspectRatio: 'xMidYMid slice' }) : s('rect', { x: nx + 24, y: n.y - 18, width: 48, height: 36, class: 'ph' }),
-        s('text', { x: nx + 84, y: n.y - 2, class: 'latin' }, fullName(n.sp)),
-        s('text', { x: nx + 84, y: n.y + 14, class: 'sub' }, [...(n.sp.codes || []).slice(0, 1), t('nPhotos', { n: imgs })].join('  ·  '))));
+        s('text', { x: nx + 84, y: n.y - 2, class: isLinked(n.sp) ? 'latin linked' : 'latin' }, isLinked(n.sp) ? s('title', {}, linkedTitle(n.sp)) : null, fullName(n.sp)),
+        s('text', { x: nx + 84, y: n.y + 14, class: 'sub' }, [showRef ? refName(n.sp.referential) : null, ...(n.sp.codes || []).slice(0, 1), t('nPhotos', { n: imgs })].filter(Boolean).join('  ·  '), linkMark(n.sp))));
       return;
     }
     const open = isOpen(n, collapsed);
@@ -186,7 +208,7 @@ function drawCircle(stage, data, collapsed, toggle) {
     const off = leaf ? 13 : 11;
     const txt = tip ? fullName(n.sp) : n.name;
     nodes.append(s('a', { href: href(n), class: tip ? 'tip' : 'taxon ' + n.rank, transform: `translate(${pt(r1, n.a)}) rotate(${flip ? deg + 180 : deg})` },
-      s('text', { x: (leaf ? 1 : -1) * (flip ? -1 : 1) * off, dy: leaf ? '0.35em' : '-0.5em', 'text-anchor': (leaf ? flip : !flip) ? 'end' : 'start', class: tip ? 'latin' : '' }, txt, leaf && !tip ? `  (${tips(n)})` : '')));
+      s('text', { x: (leaf ? 1 : -1) * (flip ? -1 : 1) * off, dy: leaf ? '0.35em' : '-0.5em', 'text-anchor': (leaf ? flip : !flip) ? 'end' : 'start', class: tip ? (isLinked(n.sp) ? 'latin linked' : 'latin') : '' }, tip && isLinked(n.sp) ? s('title', {}, linkedTitle(n.sp)) : null, txt, leaf && !tip ? `  (${tips(n)})` : '')));
     if (tip) nodes.append(s('circle', { cx: r1 * Math.cos(n.a), cy: r1 * Math.sin(n.a), r: 5, class: 'st-' + n.sp.status }, s('title', {}, statusLabel(n.sp.status))));
     else {
       if (isOpen(n, collapsed)) n.children.forEach((c) => paint(c, depth + 1, n));
@@ -230,5 +252,6 @@ function drawCircle(stage, data, collapsed, toggle) {
   replace(stage, svg, h('div', { class: 'zoom-tools' },
     h('button', { type: 'button', 'aria-label': t('zoomIn'), onclick: () => zoom(1 / 1.3) }, '+'),
     h('button', { type: 'button', 'aria-label': t('zoomOut'), onclick: () => zoom(1.3) }, '−')),
-  h('ul', { class: 'legend' }, Object.keys(db.vocab.status).filter((st) => db.species.some((sp) => sp.status === st)).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st)))));
+  h('ul', { class: 'legend' }, Object.keys(db.vocab.status).filter((st) => db.species.some((sp) => sp.status === st)).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st))),
+    data.some((f) => f.children.some((g) => g.children.some((x) => isLinked(x.sp)))) ? h('li', {}, linkedKey()) : null));
 }

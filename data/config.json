@@ -2,5 +2,6 @@
   "name": "Morpho",
   "repo": "",
   "branch": "main",
-  "defaultLang": "fr"
+  "defaultLang": "fr",
+  "defaultReferential": "guyafor"
 }

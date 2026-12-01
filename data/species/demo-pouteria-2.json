@@ -1,5 +1,6 @@
 {
   "id": "demo-pouteria-2",
+  "referential": "guyafor",
   "demo": true,
   "family": "Sapotaceae",
   "genus": "Pouteria",

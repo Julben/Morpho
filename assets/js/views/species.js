@@ -1,7 +1,8 @@
 import { copy, h, icon, replace, s, safeUrl } from '../util.js';
 import { country, date, getLang, language, mlText, month, range, t } from '../i18n.js';
-import { citation, cover, db, fullName, label, organLabel, organOrder, repoUrl, speciesOf, statusLabel, traitValue } from '../store.js';
+import { citation, cover, db, fullName, label, linksOf, multiRef, organLabel, organOrder, refName, repoUrl, speciesOf, statusLabel, traitValue } from '../store.js';
 import { crumbs, latin, selectButton, status, taxonHref, text, thumb } from '../parts.js';
+import { linkSection, refHref } from '../links.js';
 import { lightbox } from '../viewer.js';
 import { countBadge, speciesComments } from '../comments.js';
 
@@ -9,13 +10,14 @@ export default function species(app, ctx, id) {
   const sp = db.byId.get(id);
   if (!sp) { replace(app, h('div', { class: 'page narrow' }, h('h1', {}, t('notFound')), h('p', {}, h('a', { href: '#/' }, t('backHome'))))); return null; }
   document.title = `${fullName(sp)} · ${db.config.name}`;
-  const siblings = speciesOf(sp.family, sp.genus);
+  const siblings = speciesOf(sp.family, sp.genus, sp.referential);
   const i = siblings.indexOf(sp);
   const sibling = (d) => siblings[i + d];
   let map = null;
 
   const sections = [
     ['diagnosis', diagnosis(sp)],
+    ['links', linkSection(sp)],
     ['characters', characters(sp)],
     ['description', description(sp)],
     ['similar', similar(sp)],
@@ -30,7 +32,7 @@ export default function species(app, ctx, id) {
   ].filter(([, el]) => el);
 
   replace(app, h('article', { class: 'page species' },
-    h('div', { class: 'crumb-row' }, crumbs([t('nav.explore'), '#/'], [sp.family, taxonHref(sp.family)], [sp.genus, taxonHref(sp.family, sp.genus)], [sp.species]),
+    h('div', { class: 'crumb-row' }, crumbs(...[[t('nav.explore'), '#/'], multiRef() ? [refName(sp.referential), refHref(sp.referential)] : null, [sp.family, taxonHref(sp.family, null, sp.referential)], [sp.genus, taxonHref(sp.family, sp.genus, sp.referential)], [sp.species]].filter(Boolean)),
       h('div', { class: 'siblings' }, [[-1, 'left'], [1, 'right']].map(([d, ic]) => {
         const o = sibling(d);
         return o ? h('a', { href: `#/sp/${o.id}`, class: 'icon-btn', title: fullName(o), 'aria-label': fullName(o) }, icon(ic)) : h('span', { class: 'icon-btn off' }, icon(ic));
@@ -39,9 +41,10 @@ export default function species(app, ctx, id) {
     h('header', { class: 'sp-head' },
       h('div', {}, h('h1', {}, latin(sp), sp.authority ? h('span', { class: 'authority' }, ' ', sp.authority) : null),
         h('div', { class: 'sp-meta' }, status(sp), (sp.codes || []).map((c) => h('code', {}, c)),
-          h('span', {}, [db.taxa.orders[sp.family], sp.family].filter(Boolean).join(' › ')))),
+          h('span', {}, [db.taxa.orders[sp.family], sp.family].filter(Boolean).join(' › '))),
+        linksOf(sp).length ? h('p', { class: 'sp-linked linked' }, icon('link'), linksOf(sp).map(({ other }, i) => [i ? ', ' : '', h('a', { href: `#/sp/${other.id}` }, refName(other.referential), ' : ', latin(other))])) : null),
       h('div', { class: 'actions' },
-        siblings.length > 1 ? h('a', { class: 'btn primary', href: `#/compare?genus=${encodeURIComponent(sp.genus)}&family=${encodeURIComponent(sp.family)}` }, icon('compare'), t('compareGenus', { genus: sp.genus })) : null,
+        siblings.length > 1 ? h('a', { class: 'btn primary', href: `#/compare?ref=${encodeURIComponent(sp.referential)}&genus=${encodeURIComponent(sp.genus)}&family=${encodeURIComponent(sp.family)}` }, icon('compare'), t('compareGenus', { genus: sp.genus })) : null,
         h('a', { class: 'btn', href: `#/contribute/${sp.id}` }, icon('edit'), t('editRecord')))),
     gallery(sp),
     h('div', { class: 'sp-body' },
@@ -193,6 +196,7 @@ function record(sp) {
       sp.contributors?.length ? h('div', {}, h('dt', {}, t('contributors')), h('dd', {}, sp.contributors.map((c, i) => [i ? ', ' : '', c.orcid ? ext(`https://orcid.org/${c.orcid}`, c.name) : c.name]))) : null,
       sp.created ? h('div', {}, h('dt', {}, t('created')), h('dd', {}, date(sp.created))) : null,
       sp.updated ? h('div', {}, h('dt', {}, t('updated')), h('dd', {}, date(sp.updated))) : null,
+      h('div', {}, h('dt', {}, t('referential')), h('dd', {}, refName(sp.referential))),
       h('div', {}, h('dt', {}, t('identifier')), h('dd', {}, h('code', {}, sp.id))),
       h('div', {}, h('dt', {}, t('status')), h('dd', {}, statusLabel(sp.status)))),
     h('p', { class: 'cite' }, citation(sp)),

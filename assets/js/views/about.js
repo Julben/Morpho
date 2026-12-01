@@ -1,15 +1,20 @@
 import { h, replace } from '../util.js';
-import { date, t } from '../i18n.js';
-import { LICENSE, LICENSE_URL, db, statusLabel, tree } from '../store.js';
+import { date, mlText, t } from '../i18n.js';
+import { refHref } from '../links.js';
+import { linkedKey } from '../parts.js';
+import { LICENSE, LICENSE_URL, db, inRef, isLinked, statusLabel, tree } from '../store.js';
 
 export default function about(app) {
   document.title = `${t('nav.about')} · ${db.config.name}`;
   const data = tree();
-  const stats = [[data.length, 'families'], [data.reduce((n, f) => n + f.children.length, 0), 'genera'], [db.species.length, 'speciesPl'], [db.photos.size, 'photos']];
+  const stats = [[db.refs.size, 'referentialsPl'], [data.length, 'families'], [data.reduce((n, f) => n + f.children.length, 0), 'genera'], [db.species.length, 'speciesPl'], [db.photos.size, 'photos']];
   replace(app, h('div', { class: 'page narrow about' },
     h('h1', {}, t('aboutTitle')),
     h('p', { class: 'lead' }, t('aboutLead')),
     h('dl', { class: 'stats' }, stats.map(([n, k]) => h('div', {}, h('dd', {}, n), h('dt', {}, t(k))))),
+    h('h2', {}, t('referentials')), h('p', {}, t('aboutRefs')),
+    h('ul', {}, [...db.refs.values()].map((r) => h('li', {}, h('a', { href: refHref(r.id) }, r.name), ` · ${[mlText(r.region), t('nSpecies', { n: inRef(r.id).length }), t('nLinked', { n: inRef(r.id).filter(isLinked).length })].filter(Boolean).join(' · ')}`))),
+    linkedKey(),
     h('h2', {}, t('status')),
     h('ul', { class: 'legend' }, Object.keys(db.vocab.status).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st), h('span', { class: 'count' }, db.species.filter((sp) => sp.status === st).length)))),
     h('h2', {}, t('aboutCompareTitle')), h('p', {}, t('aboutCompare')),

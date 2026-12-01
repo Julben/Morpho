@@ -29,6 +29,10 @@ const text = (o) => `${JSON.stringify(o, null, 2)}\n`;
 export const commentPath = (c) => `data/comments/${c.species}/${c.id}.json`;
 export const saveComment = (c) => write('comment', { species: c.species, id: c.id }, text(c));
 export const deleteComment = (c) => write('comment-delete', { species: c.species, id: c.id });
+export const linkPath = (l) => `data/links/${l.id}.json`;
+export const saveLink = (l) => write('link', { id: l.id }, text(l));
+export const deleteLink = (l) => write('link-delete', { id: l.id });
+export const saveReferential = (r) => write('referential', { id: r.id }, text(r));
 export const connectRepo = (url) => write('connect', {}, url);
 
 export async function saveSpecies(record, photos) {
@@ -49,4 +53,5 @@ export async function publishAll(name) {
 }
 
 export const unpublished = () => local.changes.length + (local.changes.length ? 0 : local.ahead);
-export const isUnpublished = (c) => local.changes.includes(commentPath(c));
+export const isPending = (path) => local.changes.includes(path);
+export const isUnpublished = (c) => isPending(commentPath(c));

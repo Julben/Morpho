@@ -77,6 +77,12 @@ export function hash(text) {
   return (x >>> 0).toString(36);
 }
 
+// Identifiant d'un commentaire ou d'une correspondance : date et heure, puis 6 caractères au hasard.
+export function newId(now) {
+  const rand = crypto.getRandomValues(new Uint8Array(6));
+  return `${now.replace(/\D/g, '')}-${[...rand].map((b) => (b % 36).toString(36)).join('')}`;
+}
+
 export const slug = (t) => norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export const storage = {

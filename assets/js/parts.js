@@ -1,9 +1,14 @@
 // Éléments d'interface communs à plusieurs pages.
 import { h, icon, toast } from './util.js';
 import { getLang, language, ml, t } from './i18n.js';
-import { MAX_SELECTION, cover, fullName, getSelection, onSelection, organLabel, statusLabel, thumbUrl, toggleSelection } from './store.js';
+import { MAX_SELECTION, cover, currentRef, fullName, getSelection, isLinked, linkedNames, multiRef, refName, onSelection, organLabel, statusLabel, thumbUrl, toggleSelection } from './store.js';
 
-export const latin = (sp, tag = 'em') => h(tag, { class: 'latin' }, sp.genus, ' ', sp.species);
+// Nom coloré si l'espèce correspond à celle d'un autre référentiel.
+export const linkedTitle = (sp) => (isLinked(sp) ? t('linkedTo', { names: linkedNames(sp) }) : null);
+export const latin = (sp, tag = 'em') => h(tag, { class: ['latin', isLinked(sp) && 'linked'], title: linkedTitle(sp) }, sp.genus, ' ', sp.species);
+// Nom du référentiel, utile seulement s'il y en a plusieurs.
+export const refTag = (sp) => (multiRef() ? h('small', { class: 'ref-tag' }, refName(sp.referential)) : null);
+export const linkedKey = () => h('p', { class: 'linked-key' }, h('span', { class: 'linked-dot' }), t('linkKey'));
 
 export const status = (sp, compact) => h('span', { class: ['status', 'st-' + sp.status, compact && 'compact'], title: statusLabel(sp.status) }, compact ? null : statusLabel(sp.status));
 
@@ -40,13 +45,13 @@ export function selectButton(p, labelled) {
   return btn;
 }
 
-export function speciesCard(sp) {
+export function speciesCard(sp, showRef = false) {
   const p = cover(sp);
   return h('a', { class: 'card', href: `#/sp/${sp.id}` },
     h('div', { class: 'card-img' }, p ? thumb(p, '') : h('span', { class: 'no-photo' }, t('noPhoto'))),
-    h('div', { class: 'card-body' }, latin(sp), h('small', {}, sp.family), h('div', { class: 'card-foot' }, status(sp), h('span', {}, t('nPhotos', { n: sp.photos.length })))));
+    h('div', { class: 'card-body' }, showRef ? refTag(sp) : null, latin(sp), h('small', {}, sp.family), isLinked(sp) ? h('small', { class: 'linked' }, '⇄ ', linkedNames(sp)) : null, h('div', { class: 'card-foot' }, status(sp), h('span', {}, t('nPhotos', { n: sp.photos.length })))));
 }
 
 export const crumbs = (...items) => h('nav', { class: 'crumbs', 'aria-label': t('breadcrumb') }, items.map(([label, href], i) => [i ? h('span', { 'aria-hidden': 'true' }, '/') : null, href ? h('a', { href }, label) : h('span', {}, label)]));
 
-export const taxonHref = (family, genus) => `#/t/${encodeURIComponent(family)}${genus ? '/' + encodeURIComponent(genus) : ''}`;
+export const taxonHref = (family, genus, ref = currentRef()) => `#/t/${encodeURIComponent(family)}${genus ? '/' + encodeURIComponent(genus) : ''}?ref=${encodeURIComponent(ref)}`;

@@ -1,0 +1,234 @@
+{
+  "id": "demo-manaus-pouteria-1",
+  "referential": "manaus",
+  "demo": true,
+  "family": "Sapotaceae",
+  "genus": "Pouteria",
+  "species": "sp. DEMO-M1",
+  "status": "morphospecies",
+  "codes": [
+    "DEMO-M01"
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "canopy"
+    ],
+    "trunk_base": [
+      "buttressed"
+    ],
+    "exudate": [
+      "white_latex"
+    ],
+    "stipules": [
+      "absent"
+    ],
+    "leaf_arrangement": [
+      "spiral"
+    ],
+    "leaf_type": [
+      "simple"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "eucamptodromous"
+    ],
+    "inflorescence_position": [
+      "axillary",
+      "ramiflorous"
+    ],
+    "inflorescence_type": [
+      "fascicle"
+    ],
+    "flower_color": [
+      "green"
+    ],
+    "fruit_type": [
+      "berry"
+    ],
+    "odor": [
+      "none"
+    ],
+    "bark_texture": [
+      "fissured"
+    ],
+    "slash_color": [
+      "pink"
+    ],
+    "leaf_shape": [
+      "elliptic"
+    ],
+    "leaf_apex": [
+      "acuminate"
+    ],
+    "leaf_base": [
+      "cuneate"
+    ],
+    "leaf_indumentum": [
+      "glabrous"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      18,
+      28
+    ],
+    "dbh_cm": [
+      22,
+      52
+    ],
+    "leaf_length_cm": [
+      12.8,
+      21.2
+    ],
+    "leaf_width_cm": [
+      5.1,
+      8.5
+    ],
+    "secondary_vein_pairs": [
+      12,
+      16
+    ],
+    "petiole_length_mm": [
+      13,
+      20
+    ],
+    "fruit_length_cm": [
+      3.4,
+      4.6
+    ],
+    "fruit_width_cm": [
+      3.1,
+      4.1
+    ]
+  },
+  "ecology": {
+    "habitat": [
+      "terra_firme"
+    ],
+    "altitude_m": [
+      40,
+      110
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      7,
+      8
+    ],
+    "fruiting": [
+      11,
+      12
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "BR"
+    ],
+    "occurrences": [
+      {
+        "lat": -2.5,
+        "lon": -59.7,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": -2.33,
+        "lon": -60.12,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "2000",
+      "date": "2026-01-01",
+      "herbarium": "INPA",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-manaus-pouteria-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 48
+    },
+    {
+      "src": "photos/demo-manaus-pouteria-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 48
+    },
+    {
+      "src": "photos/demo-manaus-pouteria-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-pouteria-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-pouteria-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 110
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-12-01",
+  "updated": "2026-12-01"
+}

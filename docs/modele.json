@@ -1,5 +1,6 @@
 {
-  "id": "genre-sp-a",
+  "id": "guyafor-genre-sp-a",
+  "referential": "guyafor",
   "family": "Familleaceae",
   "genus": "Genre",
   "species": "sp. A",
@@ -30,7 +31,7 @@
   "conservation": { "iucn": "NE" },
   "vouchers": [{ "collector": "", "number": "", "herbarium": "CAY" }],
   "photos": [
-    { "src": "photos/genre-sp-a/leaf-upper-1.jpg", "organ": "leaf_upper", "author": "", "license": "CC BY 4.0", "px_per_cm": 48 }
+    { "src": "photos/guyafor-genre-sp-a/leaf-upper-1.jpg", "organ": "leaf_upper", "author": "", "license": "CC BY 4.0", "px_per_cm": 48 }
   ],
   "references": [],
   "contributors": [{ "name": "", "orcid": "" }],

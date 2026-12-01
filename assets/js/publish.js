@@ -40,7 +40,7 @@ function openDialog(afterPublish) {
   function ask() {
     if (!unpublished()) { message('good', t('allPublished'), h('p', {}, t('nothingToPublish')), close()); return; }
     const name = h('input', { type: 'text', value: storage.get('author', ''), maxlength: 80, autocomplete: 'name', required: true });
-    const parts = [['data/species/', 'nRecords'], ['data/comments/', 'nComments'], ['photos/', 'nPhotos']].map(([p, k]) => [count(p), k]).filter(([n]) => n);
+    const parts = [['data/species/', 'nRecords'], ['data/comments/', 'nComments'], ['photos/', 'nPhotos'], ['data/links/', 'nLinks'], ['data/referentials/', 'nRefs']].map(([p, k]) => [count(p), k]).filter(([n]) => n);
     replace(body, h('form', { onsubmit: async (e) => {
       e.preventDefault();
       storage.set('author', name.value.trim());

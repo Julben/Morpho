@@ -1,0 +1,230 @@
+{
+  "id": "demo-manaus-licania-1",
+  "referential": "manaus",
+  "demo": true,
+  "family": "Chrysobalanaceae",
+  "genus": "Licania",
+  "species": "sp. DEMO-M1",
+  "status": "in_description",
+  "codes": [
+    "DEMO-M05"
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "emergent"
+    ],
+    "trunk_base": [
+      "straight"
+    ],
+    "exudate": [
+      "none"
+    ],
+    "odor": [
+      "none"
+    ],
+    "leaf_arrangement": [
+      "alternate"
+    ],
+    "leaf_type": [
+      "simple"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "eucamptodromous"
+    ],
+    "inflorescence_position": [
+      "terminal"
+    ],
+    "inflorescence_type": [
+      "panicle"
+    ],
+    "flower_color": [
+      "white"
+    ],
+    "fruit_type": [
+      "drupe"
+    ],
+    "bark_texture": [
+      "scaly"
+    ],
+    "slash_color": [
+      "red"
+    ],
+    "leaf_shape": [
+      "elliptic"
+    ],
+    "leaf_apex": [
+      "acuminate"
+    ],
+    "leaf_base": [
+      "cuneate"
+    ],
+    "leaf_indumentum": [
+      "tomentose"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      26,
+      36
+    ],
+    "dbh_cm": [
+      26,
+      64
+    ],
+    "leaf_length_cm": [
+      8.2,
+      13.8
+    ],
+    "leaf_width_cm": [
+      3.9,
+      6.5
+    ],
+    "secondary_vein_pairs": [
+      7,
+      11
+    ],
+    "petiole_length_mm": [
+      7,
+      10
+    ],
+    "fruit_length_cm": [
+      3.4,
+      4.6
+    ],
+    "fruit_width_cm": [
+      2.4,
+      3.2
+    ]
+  },
+  "ecology": {
+    "habitat": [
+      "hilltop"
+    ],
+    "altitude_m": [
+      60,
+      130
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      11,
+      12
+    ],
+    "fruiting": [
+      3,
+      4
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "BR"
+    ],
+    "occurrences": [
+      {
+        "lat": -2.3,
+        "lon": -60.2,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": -2.42,
+        "lon": -59.71,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "2004",
+      "date": "2026-01-01",
+      "herbarium": "INPA",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-manaus-licania-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 78
+    },
+    {
+      "src": "photos/demo-manaus-licania-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 78
+    },
+    {
+      "src": "photos/demo-manaus-licania-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-licania-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-licania-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 110
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-12-01",
+  "updated": "2026-12-01"
+}

@@ -1,7 +1,7 @@
 // Commentaires de photos. Un commentaire = un fichier data/comments/<espèce>/<id>.json,
 // proposé sur GitHub par son auteur. En attendant sa publication, une copie reste dans
 // le navigateur de l'auteur, signalée « en attente » ; personne d'autre ne la voit.
-import { copy, h, icon, replace, storage, toast } from './util.js';
+import { copy, h, icon, newId, replace, storage, toast } from './util.js';
 import { date, getLang, language, t } from './i18n.js';
 import { addComment, db, removeComment, repoUrl } from './store.js';
 import { deleteComment, isUnpublished, local, onLocal, saveComment } from './local.js';
@@ -69,11 +69,6 @@ function download(c) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(t('commentPlace', { path: `data/comments/${c.species}/` }));
-}
-
-function newId(now) {
-  const rand = crypto.getRandomValues(new Uint8Array(6));
-  return `${now.replace(/\D/g, '')}-${[...rand].map((b) => (b % 36).toString(36)).join('')}`;
 }
 
 // Panneau de la visionneuse : liste et formulaire. Le texte en cours de saisie est

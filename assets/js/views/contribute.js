@@ -1,9 +1,10 @@
 import { copy, h, hash, icon, iconButton, replace, slug, toast } from '../util.js';
 import { LANGS, LANG_NAMES, getLang, month, t } from '../i18n.js';
-import { LICENSE, db, fullName, label, repoUrl, thumbUrl } from '../store.js';
+import { ALL, LICENSE, currentRef, db, fullName, label, multiRef, refName, repoUrl, setRef, thumbUrl } from '../store.js';
 import { load } from '../store.js';
 import { zip } from '../zip.js';
 import { local, saveSpecies } from '../local.js';
+import { newReferential } from '../links.js';
 import { installerText } from '../installer.js';
 
 const MAX_PX = 2400;
@@ -57,6 +58,7 @@ export default function contribute(app, ctx, editId) {
       if (!r.ok) throw new Error(r.detail || r.code);
       draft = null;
       await load();
+      if (currentRef() !== ALL) setRef(out.referential);
       toast(t('recordSaved'));
       location.hash = `#/sp/${out.id}`;
       return;
@@ -164,6 +166,9 @@ export default function contribute(app, ctx, editId) {
   const form = h('form', { class: 'contrib-form', onsubmit: (e) => e.preventDefault() },
     sec('id', t('sec.identity'),
       h('div', { class: 'form-grid' },
+        field(`${t('referential')} *`, select(rec, 'referential', [...db.refs.keys()], refName)),
+        local.on ? h('div', { class: 'f' }, h('span', {}, ' '), h('button', { type: 'button', class: 'btn', onclick: () => newReferential((id) => { rec.referential = id; contribute(app, ctx, editId); }) }, icon('plus'), t('newRef'))) : null),
+      h('div', { class: 'form-grid' },
         field(`${t('family')} *`, bind(rec, 'family', { list: 'dl-fam' })), field(`${t('genus')} *`, bind(rec, 'genus', { list: 'dl-gen' })),
         field(`${t('epithet')} *`, bind(rec, 'species', { placeholder: 'sp. A / sp. nov. 1 / cf. guianensis' })), field(t('authority'), bind(rec, 'authority')),
         field(`${t('status')} *`, select(rec, 'status', Object.keys(db.vocab.status), (v) => label(db.vocab.status[v]))), field(t('codes'), bind(rec, '_codes'), t('commaHint'))),
@@ -176,7 +181,7 @@ export default function contribute(app, ctx, editId) {
     sec('texts', `${t('sec.diagnosis')} · ${t('sec.description')}`,
       h('div', { class: 'seg', role: 'group', 'aria-label': t('textLang') }, LANGS.map((l) => h('button', { type: 'button', 'aria-pressed': String(l === textLang), onclick: (e) => { textLang = l; const open = e.target.closest('details'); drawTexts(); open.querySelectorAll('.seg button').forEach((b, i) => b.setAttribute('aria-pressed', String(LANGS[i] === l))); } }, LANG_NAMES[l]))),
       h('p', { class: 'hint' }, t('textLangHint')), h('div', { class: 'texts' })),
-    sec('similar', t('sec.similar'), rows('similar', [['id', t('identifier'), [db.species.filter((x) => x.id !== original?.id).map((x) => x.id), (id) => fullName(db.byId.get(id))]], ['name', t('orName')], ['difference', t('difference'), 'area']])),
+    sec('similar', t('sec.similar'), rows('similar', [['id', t('identifier'), [db.species.filter((x) => x.id !== original?.id).map((x) => x.id), (id) => `${fullName(db.byId.get(id))}${multiRef() ? ` (${refName(db.byId.get(id).referential)})` : ''}`]], ['name', t('orName')], ['difference', t('difference'), 'area']])),
     sec('eco', t('sec.ecology'),
       h('div', { class: 'f' }, h('span', {}, t('habitat')), chips(rec.ecology, 'habitat', Object.keys(db.vocab.habitat), (x) => label(db.vocab.habitat[x]))),
       h('div', { class: 'f' }, h('span', {}, t('flowering')), chips(rec.phenology, 'flowering', months, (m) => month(m))),
@@ -209,7 +214,7 @@ export default function contribute(app, ctx, editId) {
 
 function fresh(original) {
   const src = original ? structuredClone({ ...original, photos: original.photos.map(({ sp, key, ...p }) => p) }) : {};
-  const rec = { family: '', genus: '', species: '', authority: '', status: 'morphospecies', photos: [], ...src };
+  const rec = { referential: currentRef() === ALL ? db.config.defaultReferential : currentRef(), family: '', genus: '', species: '', authority: '', status: 'morphospecies', photos: [], ...src };
   for (const k of ['traits', 'measurements', 'description', 'ecology', 'phenology', 'distribution', 'conservation']) rec[k] ||= {};
   rec._codes = (src.codes || []).join(', ');
   rec._countries = (rec.distribution.countries || []).join(', ');
@@ -229,7 +234,7 @@ function clean(v) {
 }
 
 function build({ rec, editId }) {
-  const id = editId || slug(`${rec.genus} ${rec.species}`);
+  const id = editId || slug(`${rec.referential} ${rec.genus} ${rec.species}`);
   const split = (x) => String(x || '').split(/[,;]/).map((y) => y.trim()).filter(Boolean);
   const files = [];
   const taken = new Set(rec.photos.filter((p) => !p._file && p.src).map((p) => p.src));
@@ -246,7 +251,7 @@ function build({ rec, editId }) {
   const measurements = {};
   for (const [k, v] of Object.entries(rec.measurements)) { const a = [].concat(v).filter((x) => x != null && !Number.isNaN(x)); if (a.length) measurements[k] = a; }
   const today = new Date().toISOString().slice(0, 10);
-  const head = { id, family: rec.family, genus: rec.genus, species: rec.species, authority: rec.authority, status: rec.status, codes: split(rec._codes) };
+  const head = { id, referential: rec.referential, family: rec.family, genus: rec.genus, species: rec.species, authority: rec.authority, status: rec.status, codes: split(rec._codes) };
   const demo = rec.demo;
   const out = clean({ ...head, ...rec, ...head, demo, photos, measurements,
     phenology: { ...rec.phenology, flowering: [...(rec.phenology.flowering || [])].sort((a, b) => a - b), fruiting: [...(rec.phenology.fruiting || [])].sort((a, b) => a - b) },
@@ -254,9 +259,11 @@ function build({ rec, editId }) {
     created: rec.created || today, updated: today }) || {};
 
   const errors = [];
-  for (const [k, l] of [['family', 'family'], ['genus', 'genus'], ['species', 'epithet'], ['status', 'status']]) if (!out[k]) errors.push(t('errRequired', { field: t(l) }));
+  for (const [k, l] of [['referential', 'referential'], ['family', 'family'], ['genus', 'genus'], ['species', 'epithet'], ['status', 'status']]) if (!out[k]) errors.push(t('errRequired', { field: t(l) }));
   if (out.genus && !/^[A-Z]/.test(out.genus)) errors.push(t('errGenusCase'));
   if (!editId && out.id && db.byId.has(out.id)) errors.push(t('errDuplicate', { id: out.id }));
+  const twin = db.species.find((x) => x.id !== out.id && x.referential === out.referential && x.family === out.family && x.genus === out.genus && x.species === out.species);
+  if (twin) errors.push(t('errDuplicate', { id: twin.id }));
   if (photos.some((p) => !p.organ)) errors.push(t('errOrgan'));
   for (const [k, v] of Object.entries(measurements)) if (v.length === 2 && v[0] > v[1]) errors.push(t('errMinMax', { field: label(db.vocab.measurements[k].label) }));
   if ((out.distribution?.occurrences || []).some((o) => !(Math.abs(o.lat) <= 90) || !(Math.abs(o.lon) <= 180))) errors.push(t('errCoords'));

@@ -1,0 +1,231 @@
+{
+  "id": "demo-manaus-eschweilera-1",
+  "referential": "manaus",
+  "demo": true,
+  "family": "Lecythidaceae",
+  "genus": "Eschweilera",
+  "species": "sp. DEMO-M1",
+  "status": "undescribed",
+  "codes": [
+    "DEMO-M03"
+  ],
+  "diagnosis": {
+    "fr": "Fiche fictive, fournie pour montrer le fonctionnement de l’application. Les caractères, mesures et localités sont inventés : supprimer avant publication.",
+    "pt": "Ficha fictícia, incluída para mostrar o funcionamento do aplicativo. Caracteres, medidas e localidades são inventados: apagar antes da publicação.",
+    "es": "Ficha ficticia, incluida para mostrar el funcionamiento de la aplicación. Los caracteres, medidas y localidades son inventados: eliminar antes de publicar.",
+    "en": "Fictitious record, included to show how the application works. Characters, measurements and localities are made up: delete before publishing."
+  },
+  "traits": {
+    "growth_form": [
+      "canopy"
+    ],
+    "trunk_base": [
+      "buttressed"
+    ],
+    "exudate": [
+      "none"
+    ],
+    "leaf_arrangement": [
+      "distichous"
+    ],
+    "leaf_type": [
+      "simple"
+    ],
+    "leaf_margin": [
+      "entire"
+    ],
+    "venation": [
+      "brochidodromous"
+    ],
+    "inflorescence_position": [
+      "axillary",
+      "ramiflorous"
+    ],
+    "inflorescence_type": [
+      "raceme"
+    ],
+    "flower_color": [
+      "yellow"
+    ],
+    "fruit_type": [
+      "pyxidium"
+    ],
+    "odor": [
+      "none"
+    ],
+    "bark_texture": [
+      "fissured"
+    ],
+    "slash_color": [
+      "orange"
+    ],
+    "leaf_shape": [
+      "ovate"
+    ],
+    "leaf_apex": [
+      "acuminate"
+    ],
+    "leaf_base": [
+      "rounded"
+    ],
+    "leaf_indumentum": [
+      "glabrous"
+    ]
+  },
+  "measurements": {
+    "height_m": [
+      22,
+      32
+    ],
+    "dbh_cm": [
+      24,
+      58
+    ],
+    "leaf_length_cm": [
+      17.2,
+      28.8
+    ],
+    "leaf_width_cm": [
+      7.5,
+      12.5
+    ],
+    "secondary_vein_pairs": [
+      15,
+      19
+    ],
+    "petiole_length_mm": [
+      12,
+      19
+    ],
+    "fruit_length_cm": [
+      5.1,
+      6.9
+    ],
+    "fruit_width_cm": [
+      7.1,
+      9.7
+    ]
+  },
+  "ecology": {
+    "habitat": [
+      "bottomland"
+    ],
+    "altitude_m": [
+      50,
+      120
+    ]
+  },
+  "phenology": {
+    "flowering": [
+      9,
+      10
+    ],
+    "fruiting": [
+      1,
+      2
+    ]
+  },
+  "distribution": {
+    "countries": [
+      "BR"
+    ],
+    "occurrences": [
+      {
+        "lat": -2.65,
+        "lon": -60.12,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      },
+      {
+        "lat": -2.69,
+        "lon": -60.2,
+        "locality": "Localité fictive",
+        "precision_m": 10000
+      }
+    ]
+  },
+  "conservation": {
+    "iucn": "NE"
+  },
+  "vouchers": [
+    {
+      "collector": "Démo",
+      "number": "2002",
+      "date": "2026-01-01",
+      "herbarium": "INPA",
+      "locality": "Localité fictive"
+    }
+  ],
+  "photos": [
+    {
+      "src": "photos/demo-manaus-eschweilera-1/leaf-upper.jpg",
+      "organ": "leaf_upper",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 38
+    },
+    {
+      "src": "photos/demo-manaus-eschweilera-1/leaf-lower.jpg",
+      "organ": "leaf_lower",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 38
+    },
+    {
+      "src": "photos/demo-manaus-eschweilera-1/bark.jpg",
+      "organ": "bark",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-eschweilera-1/slash.jpg",
+      "organ": "slash",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      }
+    },
+    {
+      "src": "photos/demo-manaus-eschweilera-1/fruit.jpg",
+      "organ": "fruit",
+      "author": "Morpho (démo)",
+      "license": "CC0 1.0",
+      "caption": {
+        "fr": "Illustration générée, sans valeur scientifique",
+        "pt": "Ilustração gerada, sem valor científico",
+        "es": "Ilustración generada, sin valor científico",
+        "en": "Generated illustration, no scientific value"
+      },
+      "px_per_cm": 66
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Morpho (démo)"
+    }
+  ],
+  "created": "2026-12-01",
+  "updated": "2026-12-01"
+}

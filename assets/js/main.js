@@ -1,7 +1,7 @@
 import { h, icon, iconButton, replace, storage } from './util.js';
 import { LANGS, LANG_NAMES, getLang, initLang, setLang, t } from './i18n.js';
-import { db, fullName, getSelection, LICENSE, LICENSE_URL, load, onSelection, repoUrl, search, setSelection, thumbUrl } from './store.js';
-import { status, thumb } from './parts.js';
+import { db, fullName, getSelection, multiRef, refName, LICENSE, LICENSE_URL, load, onSelection, repoUrl, search, setSelection, thumbUrl } from './store.js';
+import { latin, status, thumb } from './parts.js';
 import { local, onLocal, refreshLocal } from './local.js';
 import { publishButton } from './publish.js';
 import { adoptDrafts } from './comments.js';
@@ -83,7 +83,7 @@ function searchBox() {
     input.setAttribute('aria-expanded', 'true');
     replace(list, results.length ? results.map((sp, i) => h('li', { role: 'option', 'aria-selected': String(i === cursor), onmousedown: (e) => { e.preventDefault(); open(sp); } },
       sp.photos[0] ? thumb(sp.photos.find((p) => p.organ === 'leaf_upper') || sp.photos[0]) : h('span', { class: 'thumb' }),
-      h('span', {}, h('em', { class: 'latin' }, fullName(sp)), h('small', {}, [sp.family, ...(sp.codes || [])].join(' · '))), status(sp, true)))
+      h('span', {}, latin(sp), h('small', {}, [multiRef() ? refName(sp.referential) : null, sp.family, ...(sp.codes || [])].filter(Boolean).join(' · '))), status(sp, true)))
       : h('li', { class: 'empty' }, t('noResult')));
   };
   input.addEventListener('input', () => { cursor = 0; draw(); });

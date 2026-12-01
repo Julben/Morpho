@@ -1,7 +1,7 @@
 import { hash, norm, safeUrl, storage } from './util.js';
 import { getLang } from './i18n.js';
 
-export const db = { config: {}, vocab: {}, taxa: { orders: {}, notes: {} }, species: [], byId: new Map(), photos: new Map(), comments: new Map(), commentIds: new Set(), errors: [], thumbs: false, generated: null };
+export const db = { config: {}, vocab: {}, taxa: { orders: {}, notes: {} }, species: [], byId: new Map(), photos: new Map(), comments: new Map(), commentIds: new Set(), refs: new Map(), links: [], linked: new Map(), errors: [], thumbs: false, generated: null };
 
 async function json(path) {
   const r = await fetch(path, { cache: 'no-cache' });
@@ -10,12 +10,15 @@ async function json(path) {
 }
 
 export async function load() {
-  [db.byId, db.photos, db.comments, db.commentIds].forEach((x) => x.clear());
+  [db.byId, db.photos, db.comments, db.commentIds, db.refs].forEach((x) => x.clear());
   const [config, vocab, taxa, bundle] = await Promise.all(['data/config.json', 'data/vocabulary.json', 'data/taxa.json', 'data/bundle.json'].map(json));
   Object.assign(db, { config, vocab, taxa, errors: bundle.errors || [], thumbs: !!bundle.thumbs, generated: bundle.generated });
+  const first = (r) => (r.id === config.defaultReferential ? 0 : 1);
+  for (const r of (bundle.referentials || []).sort((a, b) => first(a) - first(b) || a.name.localeCompare(b.name))) db.refs.set(r.id, r);
   db.species = bundle.species.sort((a, b) => fullName(a).localeCompare(fullName(b), 'en', { numeric: true }));
   for (const sp of db.species) {
     db.byId.set(sp.id, sp);
+    sp.referential ||= config.defaultReferential;
     sp.photos = (sp.photos || []).map((p) => {
       const photo = { ...p, sp, key: `${sp.id}~${hash(p.src || p.iiif)}` };
       db.photos.set(photo.key, photo);
@@ -29,6 +32,8 @@ export async function load() {
     if (!db.comments.has(p.key)) db.comments.set(p.key, []);
     db.comments.get(p.key).push(c);
   }
+  db.links = bundle.links || [];
+  indexLinks();
   // Sur GitHub Pages le dépôt se déduit de l'adresse : utile aussi pour les forks.
   const m = location.hostname.match(/^([\w-]+)\.github\.io$/);
   if (m) {
@@ -63,7 +68,39 @@ export function tree(list = db.species) {
   })).sort(abc);
 }
 
-export const speciesOf = (family, genus) => db.species.filter((sp) => sp.family === family && (!genus || sp.genus === genus));
+// --- Référentiels : chacun a sa propre arborescence. ALL les réunit tous.
+export const ALL = 'all';
+export const refOf = (sp) => db.refs.get(sp.referential);
+export const refName = (id) => db.refs.get(id)?.name || id;
+export const multiRef = () => db.refs.size > 1;
+export const inRef = (ref) => (ref === ALL ? db.species : db.species.filter((sp) => sp.referential === ref));
+export const validRef = (ref) => ref === ALL || db.refs.has(ref);
+export const currentRef = () => { const r = storage.get('ref'); return validRef(r) ? r : db.config.defaultReferential; };
+export const setRef = (ref) => { if (validRef(ref)) storage.set('ref', ref); };
+
+// --- Correspondances entre référentiels. db.linked : fiche → [{ other, links }]
+function indexLinks() {
+  db.linked.clear();
+  const add = (a, b, l) => {
+    const list = db.linked.get(a.id) || db.linked.set(a.id, []).get(a.id);
+    const row = list.find((x) => x.other === b);
+    if (row) row.links.push(l); else list.push({ other: b, links: [l] });
+  };
+  for (const l of db.links) {
+    const a = db.byId.get(l.a);
+    const b = db.byId.get(l.b);
+    if (!a || !b || a.referential === b.referential) continue;
+    add(a, b, l);
+    add(b, a, l);
+  }
+}
+export const linksOf = (sp) => db.linked.get(sp.id) || [];
+export const isLinked = (sp) => db.linked.has(sp.id);
+export const linkedNames = (sp) => linksOf(sp).map(({ other }) => `${fullName(other)} (${refName(other.referential)})`).join(', ');
+export function addLink(l) { db.links.push(l); indexLinks(); }
+export function removeLink(l) { db.links = db.links.filter((x) => x.id !== l.id); indexLinks(); }
+
+export const speciesOf = (family, genus, ref = ALL) => inRef(ref).filter((sp) => sp.family === family && (!genus || sp.genus === genus));
 
 // --- Photos
 export const thumbUrl = (p) => {
@@ -109,7 +146,7 @@ export const onSelection = (f) => { listeners.add(f); return () => listeners.del
 
 // --- Recherche
 export function searchText(sp) {
-  return norm([sp.family, sp.genus, sp.species, sp.authority, sp.codes, sp.synonyms?.map((x) => x.name), sp.vernacular?.map((x) => x.name),
+  return norm([refName(sp.referential), sp.family, sp.genus, sp.species, sp.authority, sp.codes, sp.synonyms?.map((x) => x.name), sp.vernacular?.map((x) => x.name),
     sp.vouchers?.map((v) => `${v.collector} ${v.number} ${v.barcode || ''}`)].flat(2).filter(Boolean).join(' '));
 }
 export function search(q) {
@@ -135,6 +172,6 @@ export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const citation = (sp) => {
   const who = (sp.contributors || []).map((c) => c.name).join(', ') || db.config.name;
   const year = (sp.updated || sp.created || db.generated || '').slice(0, 4);
-  return `${who} (${year}). ${fullName(sp)} (${sp.family}). ${db.config.name}. ${location.href.split(/[?#]/)[0]}#/sp/${sp.id} (${LICENSE})`;
+  return `${who} (${year}). ${fullName(sp)} (${sp.family}), ${refName(sp.referential)}. ${db.config.name}. ${location.href.split(/[?#]/)[0]}#/sp/${sp.id} (${LICENSE})`;
 };
 

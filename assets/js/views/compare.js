@@ -1,7 +1,7 @@
 import { copy, h, icon, iconButton, replace, storage, toast } from '../util.js';
 import { range, t } from '../i18n.js';
-import { MAX_SELECTION, db, fullName, getSelection, label, organLabel, organOrder, scaleOf, setSelection, statusLabel, toggleSelection, traitValue, tree } from '../store.js';
-import { latin, status, thumb } from '../parts.js';
+import { ALL, MAX_SELECTION, currentRef, db, fullName, getSelection, inRef, label, multiRef, organLabel, organOrder, refName, scaleOf, setRef, setSelection, statusLabel, toggleSelection, traitValue, tree, validRef } from '../store.js';
+import { latin, refTag, status, thumb } from '../parts.js';
 import { Pane, SyncGroup, calibration, lightbox, paneTools } from '../viewer.js';
 import { commentsOf, onComments, pinsOf } from '../comments.js';
 
@@ -12,13 +12,17 @@ export default function compare(app, ctx) {
   const q = ctx.query;
   if (q.get('p')) setSelection(q.get('p').split(','));
   const st = {
+    ref: validRef(q.get('ref')) ? q.get('ref') : q.get('p') ? ALL : currentRef(),
     mode: MODES.includes(q.get('mode')) ? q.get('mode') : 'board',
     family: q.get('family') || '', genus: q.get('genus') || '',
     off: new Set((q.get('off') || '').split(',').filter(Boolean)),
   };
   if (!q.size) Object.assign(st, storage.get('compareScope', {}), { off: new Set() });
-  if (st.family && !db.species.some((sp) => sp.family === st.family)) st.family = '';
-  if (st.genus && !db.species.some((sp) => sp.genus === st.genus && (!st.family || sp.family === st.family))) st.genus = '';
+  const checkScope = () => {
+    if (st.family && !inRef(st.ref).some((sp) => sp.family === st.family)) st.family = st.genus = '';
+    if (st.genus && !inRef(st.ref).some((sp) => sp.genus === st.genus && (!st.family || sp.family === st.family))) st.genus = '';
+  };
+  checkScope();
   app.className = 'compare';
   document.title = `${t('nav.compare')} · ${db.config.name}`;
 
@@ -27,11 +31,12 @@ export default function compare(app, ctx) {
   replace(app, bar, body);
   let destroy = null;
 
-  const scopeAll = () => db.species.filter((sp) => (!st.family || sp.family === st.family) && (!st.genus || sp.genus === st.genus));
+  const scopeAll = () => inRef(st.ref).filter((sp) => (!st.family || sp.family === st.family) && (!st.genus || sp.genus === st.genus));
   const scope = () => scopeAll().filter((sp) => !st.off.has(sp.id));
 
   function url() {
     const p = new URLSearchParams();
+    if (multiRef()) p.set('ref', st.ref);
     p.set('mode', st.mode);
     if (st.family) p.set('family', st.family);
     if (st.genus) p.set('genus', st.genus);
@@ -52,12 +57,14 @@ export default function compare(app, ctx) {
   const api = { st, scope, update, setMode: (m) => { st.mode = m; update(); } };
 
   function drawBar() {
-    const data = tree();
+    const data = tree(inRef(st.ref));
+    const chooseRef = (r) => { st.ref = r; setRef(r); st.off.clear(); checkScope(); update(st.mode === 'board' || st.mode === 'traits'); };
     const fam = data.find((f) => f.name === st.family);
     const n = getSelection().length;
     const opt = (v, text, cur) => h('option', { value: v, selected: v === cur }, text);
     replace(bar,
       h('div', { class: 'cmp-scope' },
+        multiRef() ? h('label', {}, h('span', {}, t('referential')), h('select', { onchange: (e) => chooseRef(e.target.value) }, opt(ALL, t('allRefs'), st.ref), [...db.refs.values()].map((r) => opt(r.id, r.name, st.ref)))) : null,
         h('label', {}, h('span', {}, t('family')), h('select', { onchange: (e) => { st.family = e.target.value; st.genus = ''; st.off.clear(); update(st.mode === 'board' || st.mode === 'traits'); } }, opt('', t('all'), st.family), data.map((f) => opt(f.name, `${f.name} (${f.children.reduce((x, g) => x + g.children.length, 0)})`, st.family)))),
         h('label', {}, h('span', {}, t('genus')), h('select', { onchange: (e) => { const [f, g] = e.target.value.split('/'); st.genus = g || ''; if (g) st.family = f; st.off.clear(); update(st.mode === 'board' || st.mode === 'traits'); } }, opt('', t('all'), ''), (fam ? [fam] : data).flatMap((f) => f.children.map((g) => opt(g.key, `${g.name} (${g.children.length})`, `${st.family}/${st.genus}`)))))),
       h('div', { class: 'tabs', role: 'tablist' }, MODES.map((m) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(m === st.mode), onclick: () => api.setMode(m) }, t('mode.' + m), m === 'sync' && n ? h('span', { class: 'badge' }, n) : null))),
@@ -72,9 +79,9 @@ export default function compare(app, ctx) {
 
 function speciesToggles(api) {
   const { st } = api;
-  const all = db.species.filter((sp) => (!st.family || sp.family === st.family) && (!st.genus || sp.genus === st.genus));
+  const all = inRef(st.ref).filter((sp) => (!st.family || sp.family === st.family) && (!st.genus || sp.genus === st.genus));
   if (all.length < 2 || all.length > 60) return null;
-  return h('div', { class: 'chips' }, all.map((sp) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!st.off.has(sp.id)), onclick: () => { st.off.has(sp.id) ? st.off.delete(sp.id) : st.off.add(sp.id); api.update(); } }, latin(sp))));
+  return h('div', { class: 'chips' }, all.map((sp) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(!st.off.has(sp.id)), onclick: () => { st.off.has(sp.id) ? st.off.delete(sp.id) : st.off.add(sp.id); api.update(); } }, latin(sp), st.ref === ALL ? refTag(sp) : null)));
 }
 
 // --- 1. Planche : espèces en lignes, organes en colonnes
@@ -96,7 +103,7 @@ function board(body, api) {
     h('p', { class: 'hint' }, t('boardHint')),
     h('div', { class: 'board-wrap' }, h('table', { class: 'board' },
       h('thead', {}, h('tr', {}, h('td', {}), organs.map((o) => h('th', { scope: 'col' }, h('button', { type: 'button', title: t('compareColumn'), onclick: () => pickColumn(o) }, h('span', {}, organLabel(o)), icon('compare')))))),
-      h('tbody', {}, list.map((sp) => h('tr', {}, h('th', { scope: 'row' }, h('a', { href: `#/sp/${sp.id}` }, latin(sp)), h('small', {}, sp.family)),
+      h('tbody', {}, list.map((sp) => h('tr', {}, h('th', { scope: 'row' }, h('a', { href: `#/sp/${sp.id}` }, latin(sp)), h('small', {}, sp.family), refTag(sp)),
         organs.map((o) => h('td', {}, h('div', { class: 'cell' }, sp.photos.filter((p) => p.organ === o).map((p) => h('button', { type: 'button', 'aria-pressed': String(sel.includes(p.key)), 'aria-label': `${fullName(sp)}, ${organLabel(o)}`, onclick: () => pick(p) }, thumb(p, ''), h('span', { class: 'tick' }, icon('check'))))))))))),
     ),
     sel.length ? h('div', { class: 'float-cta' }, h('button', { type: 'button', class: 'btn primary', onclick: () => api.setMode('sync') }, icon('compare'), t('compareN', { n: sel.length }))) : null,
@@ -161,7 +168,7 @@ function sync(body, api) {
     const stage = h('div', { class: 'pane-stage' });
     const tools = h('div', { class: 'pane-tools' });
     const foot = h('div', { class: 'pane-foot' });
-    grid.append(h('figure', { class: 'pane' }, h('figcaption', {}, h('a', { href: `#/sp/${p.sp.id}`, title: fullName(p.sp) }, latin(p.sp)), h('small', {}, organLabel(p.organ)), tools), stage, foot));
+    grid.append(h('figure', { class: 'pane' }, h('figcaption', {}, h('a', { href: `#/sp/${p.sp.id}`, title: fullName(p.sp) }, latin(p.sp)), refTag(p.sp), h('small', {}, organLabel(p.organ)), tools), stage, foot));
     const pane = new Pane(stage, p, { onChange: group.onChange });
     pane.adjust = adjust;
     group.add(pane);
@@ -203,7 +210,7 @@ function overlay(body, api) {
     const la = h('div', { class: 'ov-layer' });
     const lb = h('div', { class: 'ov-layer top' });
     const handle = h('div', { class: 'ov-handle', role: 'slider', tabindex: 0, 'aria-label': t('curtain'), 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('span', {}, icon('left'), icon('right')));
-    replace(stage, la, lb, handle, h('span', { class: 'ov-tag a' }, 'A · ', latin(a.sp)), h('span', { class: 'ov-tag b' }, 'B · ', latin(b.sp)));
+    replace(stage, la, lb, handle, h('span', { class: 'ov-tag a' }, 'A · ', latin(a.sp), refTag(a.sp)), h('span', { class: 'ov-tag b' }, 'B · ', latin(b.sp), refTag(b.sp)));
     const pa = new Pane(la, a, { onChange: group.onChange });
     const pb = new Pane(lb, b, { onChange: group.onChange });
     pa.barLeft = true;
@@ -232,7 +239,7 @@ function overlay(body, api) {
   }
 
   function drawTools(pb) {
-    const pick = (cur, set, name) => h('label', { class: 'field' }, h('b', { class: 'ab ' + name.toLowerCase() }, name), h('select', { onchange: (e) => { set(db.photos.get(e.target.value)); open(); } }, all.map((p) => h('option', { value: p.key, selected: p === cur }, `${fullName(p.sp)} – ${organLabel(p.organ)}`))));
+    const pick = (cur, set, name) => h('label', { class: 'field' }, h('b', { class: 'ab ' + name.toLowerCase() }, name), h('select', { onchange: (e) => { set(db.photos.get(e.target.value)); open(); } }, all.map((p) => h('option', { value: p.key, selected: p === cur }, `${fullName(p.sp)}${multiRef() ? ` (${refName(p.sp.referential)})` : ''} – ${organLabel(p.organ)}`))));
     const lock = h('button', { type: 'button', class: 'btn', 'aria-pressed': String(!group.locked), title: t('alignHint'), onclick: () => {
       group.locked = !group.locked;
       lock.setAttribute('aria-pressed', String(!group.locked));
@@ -283,7 +290,7 @@ function traits(body, api) {
   }
   const csv = () => {
     const cell = (x) => { const v = String(x ?? '').replace(/ /g, ' '); return `"${(/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""')}"`; };
-    const lines = [[t('character'), ...list.map(fullName)], [t('family'), ...list.map((sp) => sp.family)], [t('status'), ...list.map((sp) => statusLabel(sp.status))], ...rows.filter((r) => !r.group).map((r) => [r.name, ...r.cells])];
+    const lines = [[t('character'), ...list.map(fullName)], [t('referential'), ...list.map((sp) => refName(sp.referential))], [t('family'), ...list.map((sp) => sp.family)], [t('status'), ...list.map((sp) => statusLabel(sp.status))], ...rows.filter((r) => !r.group).map((r) => [r.name, ...r.cells])];
     const a = h('a', { href: URL.createObjectURL(new Blob(['﻿' + lines.map((l) => l.map(cell).join(';')).join('\r\n')], { type: 'text/csv' })), download: `morpho-${api.st.genus || api.st.family || 'all'}.csv` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -294,7 +301,7 @@ function traits(body, api) {
       h('span', { class: 'key lvl2' }, t('level2')), h('span', { class: 'key lvl1' }, t('level1')),
       h('button', { type: 'button', class: 'btn', onclick: csv }, icon('download'), 'CSV')),
     h('div', { class: 'board-wrap' }, h('table', { class: 'traits' },
-      h('thead', {}, h('tr', {}, h('td', {}), list.map((sp) => h('th', { scope: 'col' }, h('a', { href: `#/sp/${sp.id}` }, latin(sp)), status(sp, true))))),
+      h('thead', {}, h('tr', {}, h('td', {}), list.map((sp) => h('th', { scope: 'col' }, h('a', { href: `#/sp/${sp.id}` }, latin(sp)), status(sp, true), multiRef() ? h('div', {}, refTag(sp)) : null)))),
       h('tbody', {}, rows.map((r) => (r.group ? h('tr', { class: 'grp' }, h('th', { colspan: list.length + 1, scope: 'rowgroup' }, h('span', {}, r.group))) : h('tr', { class: 'lvl' + r.level }, h('th', { scope: 'row' }, r.name), r.cells.map((c) => h('td', {}, c || h('span', { class: 'nd' }, '–'))))))))),
   ]);
   return null;
