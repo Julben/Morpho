@@ -1,0 +1,38 @@
+{
+  "id": "guyafor-pouteria-sp-38",
+  "referential": "guyafor",
+  "family": "Sapotaceae",
+  "genus": "Pouteria",
+  "species": "sp.38",
+  "authority": "bernard",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-pouteria-sp-38/flower-wnn93c.jpg",
+      "organ": "flower",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-pouteria-sp-38/seedling-4aq8y5.jpg",
+      "organ": "seedling",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-pouteria-sp-38/seedling-1ev8daj.jpg",
+      "organ": "seedling",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-pouteria-sp-38/fruit-4gkmkt.jpg",
+      "organ": "fruit",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-pouteria-sp-38/petiole-1fqbsbr.jpg",
+      "organ": "petiole",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "created": "2026-12-03",
+  "updated": "2026-12-03"
+}
