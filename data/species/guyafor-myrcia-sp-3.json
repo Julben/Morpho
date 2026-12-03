@@ -1,0 +1,38 @@
+{
+  "id": "guyafor-myrcia-sp-3",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Myrcia",
+  "species": "sp.3",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-myrcia-sp-3/leaf-lower-vlmdv1.jpg",
+      "organ": "leaf_lower",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-myrcia-sp-3/leaf-lower-gnals2.jpg",
+      "organ": "leaf_lower",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-myrcia-sp-3/leaf-upper-5r9ksm.jpg",
+      "organ": "leaf_upper",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "traits": {
+    "growth_form": [
+      "understory"
+    ],
+    "bark_texture": [
+      "scaly"
+    ],
+    "stipules": [
+      "interpetiolar"
+    ]
+  },
+  "created": "2026-12-03",
+  "updated": "2026-12-03"
+}
