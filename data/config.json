@@ -1,5 +1,11 @@
 {
   "name": "Morpho",
+  "title": {
+    "fr": "Morphoespèces d’arbres d’Amazonie",
+    "pt": "Morfoespécies de árvores da Amazônia",
+    "es": "Morfoespecies de árboles amazónicos",
+    "en": "Amazonian tree morphospecies"
+  },
   "repo": "",
   "branch": "main",
   "defaultLang": "fr",

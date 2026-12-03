@@ -1,5 +1,5 @@
 import { hash, norm, safeUrl, storage } from './util.js';
-import { getLang } from './i18n.js';
+import { getLang, mlText } from './i18n.js';
 
 export const db = { config: {}, vocab: {}, taxa: { orders: {}, notes: {} }, species: [], byId: new Map(), photos: new Map(), comments: new Map(), commentIds: new Set(), refs: new Map(), links: [], linked: new Map(), errors: [], thumbs: false, generated: null };
 
@@ -166,12 +166,15 @@ export function removeComment(c) {
   db.commentIds.delete(c.id);
   for (const [k, list] of db.comments) db.comments.set(k, list.filter((x) => x.id !== c.id));
 }
+// Titre du site dans la langue affichée ; la citation garde le titre anglais, identique pour tous.
+export const siteTitle = () => mlText(db.config.title) || db.config.name;
+const citeTitle = () => db.config.title?.en || db.config.name;
 export const repoUrl = (path = '') => (db.config.repo ? `https://github.com/${db.config.repo}${path}` : null);
 export const LICENSE = 'CC BY 4.0';
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const citation = (sp) => {
-  const who = (sp.contributors || []).map((c) => c.name).join(', ') || db.config.name;
+  const who = (sp.contributors || []).map((c) => c.name).join(', ') || citeTitle();
   const year = (sp.updated || sp.created || db.generated || '').slice(0, 4);
-  return `${who} (${year}). ${fullName(sp)} (${sp.family}), ${refName(sp.referential)}. ${db.config.name}. ${location.href.split(/[?#]/)[0]}#/sp/${sp.id} (${LICENSE})`;
+  return `${who} (${year}). ${fullName(sp)} (${sp.family}), ${refName(sp.referential)}. ${citeTitle()}. ${location.href.split(/[?#]/)[0]}#/sp/${sp.id} (${LICENSE})`;
 };
 

@@ -1,6 +1,6 @@
 import { copy, h, icon, replace, s, safeUrl } from '../util.js';
 import { country, date, getLang, language, mlText, month, range, t } from '../i18n.js';
-import { citation, cover, db, fullName, label, linksOf, multiRef, organLabel, organOrder, refName, repoUrl, speciesOf, statusLabel, traitValue } from '../store.js';
+import { citation, cover, db, fullName, label, linksOf, multiRef, organLabel, organOrder, refName, repoUrl, speciesOf, statusLabel, traitValue, siteTitle } from '../store.js';
 import { crumbs, latin, selectButton, status, taxonHref, text, thumb } from '../parts.js';
 import { linkSection, refHref } from '../links.js';
 import { lightbox } from '../viewer.js';
@@ -9,7 +9,7 @@ import { countBadge, speciesComments } from '../comments.js';
 export default function species(app, ctx, id) {
   const sp = db.byId.get(id);
   if (!sp) { replace(app, h('div', { class: 'page narrow' }, h('h1', {}, t('notFound')), h('p', {}, h('a', { href: '#/' }, t('backHome'))))); return null; }
-  document.title = `${fullName(sp)} · ${db.config.name}`;
+  document.title = `${fullName(sp)} · ${siteTitle()}`;
   const siblings = speciesOf(sp.family, sp.genus, sp.referential);
   const i = siblings.indexOf(sp);
   const sibling = (d) => siblings[i + d];

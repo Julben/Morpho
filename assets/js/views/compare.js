@@ -1,6 +1,6 @@
 import { copy, h, icon, iconButton, replace, storage, toast } from '../util.js';
 import { range, t } from '../i18n.js';
-import { ALL, MAX_SELECTION, currentRef, db, fullName, getSelection, inRef, label, multiRef, organLabel, organOrder, refName, scaleOf, setRef, setSelection, statusLabel, toggleSelection, traitValue, tree, validRef } from '../store.js';
+import { ALL, MAX_SELECTION, currentRef, db, fullName, getSelection, inRef, label, multiRef, organLabel, organOrder, refName, scaleOf, setRef, setSelection, statusLabel, toggleSelection, traitValue, tree, validRef, siteTitle } from '../store.js';
 import { latin, refTag, status, thumb } from '../parts.js';
 import { Pane, SyncGroup, calibration, lightbox, paneTools } from '../viewer.js';
 import { commentsOf, onComments, pinsOf } from '../comments.js';
@@ -24,7 +24,7 @@ export default function compare(app, ctx) {
   };
   checkScope();
   app.className = 'compare';
-  document.title = `${t('nav.compare')} · ${db.config.name}`;
+  document.title = `${t('nav.compare')} · ${siteTitle()}`;
 
   const bar = h('div', { class: 'cmp-bar' });
   const body = h('div', { class: 'cmp-body' });

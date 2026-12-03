@@ -1,10 +1,11 @@
 import { copy, h, hash, icon, iconButton, replace, slug, toast } from '../util.js';
 import { LANGS, LANG_NAMES, getLang, month, t } from '../i18n.js';
-import { ALL, LICENSE, currentRef, db, fullName, label, multiRef, refName, repoUrl, setRef, thumbUrl } from '../store.js';
+import { ALL, LICENSE, currentRef, db, fullName, label, multiRef, refName, repoUrl, setRef, thumbUrl, siteTitle } from '../store.js';
 import { load } from '../store.js';
 import { zip } from '../zip.js';
 import { local, saveSpecies } from '../local.js';
 import { newReferential } from '../links.js';
+import { latin } from '../parts.js';
 import { installerText } from '../installer.js';
 
 const MAX_PX = 2400;
@@ -15,7 +16,7 @@ export default function contribute(app, ctx, editId) {
   if (!draft || draft.editId !== (original?.id || null)) draft = fresh(original);
   const { rec } = draft;
   app.className = '';
-  document.title = `${t('nav.contribute')} · ${db.config.name}`;
+  document.title = `${t('nav.contribute')} · ${siteTitle()}`;
   let textLang = getLang();
 
   const preview = h('pre', { class: 'json', tabindex: 0, 'aria-label': 'JSON' });
@@ -202,7 +203,7 @@ export default function contribute(app, ctx, editId) {
   drawTexts();
 
   replace(app, h('div', { class: 'page contribute' },
-    h('h1', {}, original ? [t('editRecord'), ' ', h('em', { class: 'latin' }, fullName(original))] : t('contribTitle')),
+    h('h1', {}, original ? [t('editRecord'), ' ', latin(original)] : t('contribTitle')),
     h('p', { class: 'lead' }, t(local.on ? 'contribLeadLocal' : 'contribLead')),
     installer(),
     h('div', { class: 'contrib' }, form, h('aside', { class: 'contrib-side' }, problems, steps,

@@ -1,6 +1,6 @@
 import { h, icon, iconButton, replace, storage } from './util.js';
 import { LANGS, LANG_NAMES, getLang, initLang, setLang, t } from './i18n.js';
-import { db, fullName, getSelection, multiRef, refName, LICENSE, LICENSE_URL, load, onSelection, repoUrl, search, setSelection, thumbUrl } from './store.js';
+import { db, fullName, siteTitle, getSelection, multiRef, refName, LICENSE, LICENSE_URL, load, onSelection, repoUrl, search, setSelection, thumbUrl } from './store.js';
 import { latin, status, thumb } from './parts.js';
 import { local, onLocal, refreshLocal } from './local.js';
 import { publishButton } from './publish.js';
@@ -34,7 +34,7 @@ function render() {
   app.className = '';
   const found = routes.map(([re, view, id]) => ({ m: path.match(re), view, id })).find((r) => r.m);
   const ctx = { query: new URLSearchParams(query || ''), path };
-  document.title = db.config.name;
+  document.title = siteTitle();
   topbar(found?.id);
   if (found) cleanup = found.view(app, ctx, ...found.m.slice(1).map((x) => x && decodeURIComponent(x))) || null;
   else replace(app, h('div', { class: 'page narrow' }, h('h1', {}, t('notFound')), h('p', {}, h('a', { href: '#/' }, t('backHome')))));
@@ -49,7 +49,7 @@ function topbar(active) {
   const links = [['explore', '#/'], ['compare', '#/compare'], ['contribute', '#/contribute'], ['about', '#/about']];
   const dark = isDark();
   replace(document.getElementById('topbar'),
-    h('a', { class: 'brand', href: '#/' }, h('img', { src: 'assets/icon.svg', alt: '', width: 28, height: 28 }), h('span', {}, db.config.name)),
+    h('a', { class: 'brand', href: '#/' }, h('img', { src: 'assets/icon.svg', alt: '', width: 28, height: 28 }), h('span', {}, siteTitle())),
     h('nav', { 'aria-label': t('mainNav') }, links.map(([id, href]) => h('a', { href, 'aria-current': id === active ? 'page' : null }, t('nav.' + id)))),
     searchBox(),
     local.on ? publishButton(async () => { await load(); render(); }) : null,

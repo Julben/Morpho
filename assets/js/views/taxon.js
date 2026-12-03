@@ -1,6 +1,6 @@
 import { h, icon, replace } from '../util.js';
 import { t } from '../i18n.js';
-import { ALL, currentRef, db, isLinked, multiRef, refName, speciesOf, validRef } from '../store.js';
+import { ALL, currentRef, db, isLinked, multiRef, refName, speciesOf, validRef, siteTitle } from '../store.js';
 import { crumbs, linkedKey, speciesCard, taxonHref, text } from '../parts.js';
 import { refHref } from '../links.js';
 
@@ -10,7 +10,7 @@ export default function taxon(app, ctx, family, genus) {
   if (!list.length) { ref = ALL; list = speciesOf(family, genus); }
   if (!list.length) { replace(app, h('div', { class: 'page narrow' }, h('h1', {}, t('notFound')), h('p', {}, h('a', { href: '#/' }, t('backHome'))))); return null; }
   const name = genus || family;
-  document.title = `${name} · ${db.config.name}`;
+  document.title = `${name} · ${siteTitle()}`;
   const genera = [...new Set(list.map((sp) => sp.genus))];
   const elsewhere = ref === ALL ? [] : [...db.refs.keys()].filter((r) => r !== ref).map((r) => [r, speciesOf(family, genus, r).length]).filter(([, n]) => n);
   const q = `ref=${encodeURIComponent(ref)}&family=${encodeURIComponent(family)}${genus ? `&genus=${encodeURIComponent(genus)}` : ''}`;

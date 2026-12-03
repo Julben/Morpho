@@ -8,7 +8,7 @@ export default {
   family: 'Famille', genus: 'Genre', species: 'Espèce', families: 'familles', genera: 'genres', speciesPl: 'espèces', photos: 'photos', status: 'Statut',
   nFamilies: ['{n} famille', '{n} familles'], nGenera: ['{n} genre', '{n} genres'], nSpecies: ['{n} espèce', '{n} espèces'], nPhotos: ['{n} photo', '{n} photos'],
   filters: 'Filtres', clear: 'Tout effacer', expandAll: 'Tout déplier', collapseAll: 'Tout replier', expand: 'déplier', collapse: 'replier',
-  view: 'Voir', 'view.tree': 'Dendrogramme', 'view.circle': 'Arbre circulaire', 'view.gallery': 'Galerie', zoomIn: 'Agrandir', zoomOut: 'Réduire',
+  view: 'Voir', 'view.tree': 'Arborescence', 'view.gallery': 'Galerie', 'view.map': 'Carte',
   noMatch: 'Aucune espèce ne correspond à ces critères.', noData: 'Aucune fiche pour le moment. Ajoutez la première depuis « Contribuer ».', noPhoto: 'Pas encore de photo',
 
   demoRecord: 'Fiche de démonstration : toutes les données de cette page sont fictives.', compareGenus: 'Comparer les {genus}', comparePhotos: 'Comparer les photos', editRecord: 'Modifier la fiche',
@@ -61,6 +61,8 @@ export default {
   nLinked: ['{n} reliée', '{n} reliées'], aboutRefs: 'Chaque référentiel a sa propre arborescence et ses propres fiches. Quand deux fiches de référentiels différents désignent la même espèce, on peut les relier : leur nom change alors de couleur partout, et on passe de l’une à l’autre en un clic.', 'sec.links': 'Correspondances', 'cert.confirmed': 'Même espèce', 'cert.probable': 'Probablement la même',
   referentialsPl: 'référentiels',
   restartNeeded: 'Morpho vient d’être mis à jour : fermez sa fenêtre noire, puis rouvrez-le.',
+  nOrders: ['{n} ordre', '{n} ordres'], 'rank.order': 'ordre', 'rank.family': 'famille', 'rank.genus': 'genre', orderUnknown: 'Ordre non renseigné',
+  mapTrees: ['{n} arbre localisé', '{n} arbres localisés'], mapMissing: ['{n} espèce sans position', '{n} espèces sans position'], mapNone: 'Aucun arbre de cette sélection n’a de position. Les coordonnées se saisissent dans la fiche, rubrique Distribution.',
   licenseFooter: 'Données et photos sous licence', aboutLicense: 'Les données et photos sont publiées sous licence CC BY 4.0 : chacun peut les réutiliser et les adapter à condition de citer les auteurs. Une photo dont la fiche indique une autre licence garde la sienne.', contribLicense: 'En déposant cette contribution, vous confirmez être l’auteur des textes et photos, ou avoir l’accord de leurs auteurs, et vous acceptez leur publication sous licence CC BY 4.0.',
   aboutTitle: 'Un atlas ouvert des morphoespèces d’arbres', aboutLead: 'Des arbres portent dans les inventaires un nom provisoire parce qu’ils ne correspondent à aucune espèce décrite. Cet atlas rassemble leurs photos et leurs caractères pour que les botanistes puissent les comparer, les rapprocher et les décrire.',
   aboutCompareTitle: 'Comparer', aboutCompare: 'Une famille ou un genre s’affiche en planche, espèces en lignes et organes en colonnes. Les photos choisies s’ouvrent ensuite côte à côte avec un zoom lié, à la même échelle réelle si elle est connue, ou superposées. Le tableau des caractères surligne ce qui sépare les espèces et s’exporte en CSV.',

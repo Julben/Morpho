@@ -2,10 +2,10 @@ import { h, replace } from '../util.js';
 import { date, mlText, t } from '../i18n.js';
 import { refHref } from '../links.js';
 import { linkedKey } from '../parts.js';
-import { LICENSE, LICENSE_URL, db, inRef, isLinked, statusLabel, tree } from '../store.js';
+import { LICENSE, LICENSE_URL, db, inRef, isLinked, statusLabel, tree, siteTitle } from '../store.js';
 
 export default function about(app) {
-  document.title = `${t('nav.about')} · ${db.config.name}`;
+  document.title = `${t('nav.about')} · ${siteTitle()}`;
   const data = tree();
   const stats = [[db.refs.size, 'referentialsPl'], [data.length, 'families'], [data.reduce((n, f) => n + f.children.length, 0), 'genera'], [db.species.length, 'speciesPl'], [db.photos.size, 'photos']];
   replace(app, h('div', { class: 'page narrow about' },

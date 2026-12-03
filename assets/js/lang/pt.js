@@ -8,7 +8,7 @@ export default {
   family: 'Família', genus: 'Gênero', species: 'Espécie', families: 'famílias', genera: 'gêneros', speciesPl: 'espécies', photos: 'fotos', status: 'Status',
   nFamilies: ['{n} família', '{n} famílias'], nGenera: ['{n} gênero', '{n} gêneros'], nSpecies: ['{n} espécie', '{n} espécies'], nPhotos: ['{n} foto', '{n} fotos'],
   filters: 'Filtros', clear: 'Limpar tudo', expandAll: 'Expandir tudo', collapseAll: 'Recolher tudo', expand: 'expandir', collapse: 'recolher',
-  view: 'Ver', 'view.tree': 'Dendrograma', 'view.circle': 'Árvore circular', 'view.gallery': 'Galeria', zoomIn: 'Ampliar', zoomOut: 'Reduzir',
+  view: 'Ver', 'view.tree': 'Árvore', 'view.gallery': 'Galeria', 'view.map': 'Mapa',
   noMatch: 'Nenhuma espécie corresponde a estes critérios.', noData: 'Ainda não há fichas. Adicione a primeira em “Contribuir”.', noPhoto: 'Ainda sem foto',
 
   demoRecord: 'Ficha de demonstração: todos os dados desta página são fictícios.', compareGenus: 'Comparar {genus}', comparePhotos: 'Comparar as fotos', editRecord: 'Editar a ficha',
@@ -61,6 +61,8 @@ export default {
   nLinked: ['{n} associada', '{n} associadas'], aboutRefs: 'Cada lista de referência tem sua própria árvore e suas próprias fichas. Quando duas fichas de listas diferentes designam a mesma espécie, é possível associá-las: o nome muda de cor em toda parte e passa-se de uma à outra com um clique.', 'sec.links': 'Correspondências', 'cert.confirmed': 'Mesma espécie', 'cert.probable': 'Provavelmente a mesma',
   referentialsPl: 'listas de referência',
   restartNeeded: 'O Morpho acaba de ser atualizado: feche a janela preta e abra-o de novo.',
+  nOrders: ['{n} ordem', '{n} ordens'], 'rank.order': 'ordem', 'rank.family': 'família', 'rank.genus': 'gênero', orderUnknown: 'Ordem não informada',
+  mapTrees: ['{n} árvore localizada', '{n} árvores localizadas'], mapMissing: ['{n} espécie sem localização', '{n} espécies sem localização'], mapNone: 'Nenhuma árvore desta seleção tem localização. As coordenadas são informadas na ficha, seção Distribuição.',
   licenseFooter: 'Dados e fotos sob licença', aboutLicense: 'Os dados e as fotos são publicados sob a licença CC BY 4.0: qualquer pessoa pode reutilizá-los e adaptá-los, desde que cite os autores. Uma foto cuja ficha indique outra licença mantém a sua.', contribLicense: 'Ao enviar esta contribuição, você confirma ser o autor dos textos e das fotos, ou ter a autorização de seus autores, e aceita a publicação sob a licença CC BY 4.0.',
   aboutTitle: 'Um atlas aberto de morfoespécies de árvores', aboutLead: 'Nos inventários, algumas árvores recebem um nome provisório porque não correspondem a nenhuma espécie descrita. Este atlas reúne suas fotos e caracteres para que os botânicos possam compará-las, relacioná-las e descrevê-las.',
   aboutCompareTitle: 'Comparar', aboutCompare: 'Uma família ou um gênero é exibido como uma prancha, com as espécies em linhas e os órgãos em colunas. As fotos escolhidas abrem-se lado a lado com zoom vinculado, na mesma escala real quando conhecida, ou sobrepostas. A tabela de caracteres destaca o que separa as espécies e é exportada em CSV.',

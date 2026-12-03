@@ -8,7 +8,7 @@ export default {
   family: 'Family', genus: 'Genus', species: 'Species', families: 'families', genera: 'genera', speciesPl: 'species', photos: 'photos', status: 'Status',
   nFamilies: ['{n} family', '{n} families'], nGenera: ['{n} genus', '{n} genera'], nSpecies: ['{n} species', '{n} species'], nPhotos: ['{n} photo', '{n} photos'],
   filters: 'Filters', clear: 'Clear all', expandAll: 'Expand all', collapseAll: 'Collapse all', expand: 'expand', collapse: 'collapse',
-  view: 'View', 'view.tree': 'Dendrogram', 'view.circle': 'Circular tree', 'view.gallery': 'Gallery', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+  view: 'View', 'view.tree': 'Tree', 'view.gallery': 'Gallery', 'view.map': 'Map',
   noMatch: 'No species match these criteria.', noData: 'No records yet. Add the first one from “Contribute”.', noPhoto: 'No photo yet',
 
   demoRecord: 'Demonstration record: all data on this page is fictitious.', compareGenus: 'Compare {genus}', comparePhotos: 'Compare photos', editRecord: 'Edit record',
@@ -61,6 +61,8 @@ export default {
   nLinked: ['{n} linked', '{n} linked'], aboutRefs: 'Each reference list has its own tree and its own records. When two records from different lists refer to the same species, they can be linked: the name then changes colour everywhere, and one click takes you from one to the other.', 'sec.links': 'Matches', 'cert.confirmed': 'Same species', 'cert.probable': 'Probably the same',
   referentialsPl: 'reference lists',
   restartNeeded: 'Morpho has just been updated: close its black window, then open it again.',
+  nOrders: ['{n} order', '{n} orders'], 'rank.order': 'order', 'rank.family': 'family', 'rank.genus': 'genus', orderUnknown: 'Order not given',
+  mapTrees: ['{n} located tree', '{n} located trees'], mapMissing: ['{n} species without a location', '{n} species without a location'], mapNone: 'No tree in this selection has a location. Coordinates are entered in the record, Distribution section.',
   licenseFooter: 'Data and photos licensed under', aboutLicense: 'Data and photos are published under the CC BY 4.0 license: anyone may reuse and adapt them provided the authors are credited. A photo whose record states another license keeps its own.', contribLicense: 'By uploading this contribution, you confirm that you are the author of the texts and photos, or have their authors’ permission, and you agree to their publication under CC BY 4.0.',
   aboutTitle: 'An open atlas of tree morphospecies', aboutLead: 'Some trees carry a provisional name in inventories because they match no described species. This atlas gathers their photos and characters so that botanists can compare, match and describe them.',
   aboutCompareTitle: 'Compare', aboutCompare: 'A family or genus is laid out as a plate, species in rows and organs in columns. Chosen photos then open side by side with linked zoom, at the same real-world scale when it is known, or overlaid. The character table highlights what separates species and exports to CSV.',

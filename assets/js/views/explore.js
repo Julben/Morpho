@@ -1,21 +1,22 @@
 import { h, icon, norm, replace, s, storage } from '../util.js';
-import { t } from '../i18n.js';
-import { ALL, cover, currentRef, db, fullName, inRef, isLinked, label, linksOf, multiRef, refName, searchText, setRef, statusLabel, thumbUrl, traitValue, tree, validRef } from '../store.js';
-import { linkedKey, linkedTitle, speciesCard, taxonHref } from '../parts.js';
+import { range, t } from '../i18n.js';
+import { ALL, cover, currentRef, db, inRef, isLinked, label, linksOf, multiRef, refName, searchText, setRef, siteTitle, statusLabel, thumbUrl, traitValue, tree, validRef } from '../store.js';
+import { latin, linkedKey, linkedTitle, speciesCard, taxonHref } from '../parts.js';
 import { refBar, refHref } from '../links.js';
 
-const VIEWS = ['tree', 'circle', 'gallery'];
+const VIEWS = ['tree', 'gallery', 'map'];
 const FACETS = ['leaf_type', 'leaf_arrangement', 'exudate', 'bark_texture', 'slash_color', 'trunk_base', 'stipules', 'leaf_apex', 'leaf_indumentum', 'fruit_type', 'odor', 'growth_form'];
 
 export default function explore(app, ctx) {
-  let view = VIEWS.includes(ctx.query.get('view')) ? ctx.query.get('view') : storage.get('view', 'tree');
+  let view = [ctx.query.get('view'), storage.get('view')].find((v) => VIEWS.includes(v)) || 'tree';
   const filters = storage.get('filters', {});
   const collapsed = new Set(storage.get('collapsed', []));
   let text = '';
+  let map = null;
   if (validRef(ctx.query.get('ref'))) setRef(ctx.query.get('ref'));
   let ref = currentRef();
   const scope = () => inRef(ref);
-  if (multiRef()) document.title = `${ref === ALL ? t('allRefs') : refName(ref)} · ${db.config.name}`;
+  if (multiRef()) document.title = `${ref === ALL ? t('allRefs') : refName(ref)} · ${siteTitle()}`;
   app.className = 'explore';
 
   const matches = (sp, skip) => Object.entries(filters).every(([k, vals]) => {
@@ -29,7 +30,6 @@ export default function explore(app, ctx) {
   const stage = h('div', { class: 'stage' });
   const head = h('div', { class: 'stage-head' });
   const bar = h('div', {});
-  let redraw = null;
 
   function toggleFilter(k, v) {
     const cur = filters[k] || [];
@@ -66,29 +66,30 @@ export default function explore(app, ctx) {
     replace(bar, refBar(ref, choose));
     const data = tree(list);
     const genera = data.reduce((n, f) => n + f.children.length, 0);
+    const root = buildTree(data, ref);
     const input = head.querySelector('input');
     const focused = input && document.activeElement === input;
     replace(head,
-      h('p', { class: 'totals' }, h('b', {}, t('nFamilies', { n: data.length })), h('b', {}, t('nGenera', { n: genera })), h('b', {}, t('nSpecies', { n: list.length }))),
+      h('p', { class: 'totals' }, h('b', {}, t('nOrders', { n: root.children.length })), h('b', {}, t('nFamilies', { n: data.length })), h('b', {}, t('nGenera', { n: genera })), h('b', {}, t('nSpecies', { n: list.length }))),
       h('div', { class: 'stage-tools' },
-        view !== 'gallery' ? h('div', { class: 'seg' },
+        view === 'tree' ? h('div', { class: 'seg' },
           h('button', { type: 'button', onclick: () => { collapsed.clear(); save(); draw(); } }, t('expandAll')),
-          h('button', { type: 'button', onclick: () => { data.forEach((f) => collapsed.add(f.key)); save(); draw(); } }, t('collapseAll'))) : null,
+          h('button', { type: 'button', onclick: () => { branchKeys(root).forEach((k) => k !== root.key && collapsed.add(k)); save(); draw(); } }, t('collapseAll'))) : null,
         h('div', { class: 'seg', role: 'group', 'aria-label': t('view') }, VIEWS.map((v) => h('button', { type: 'button', 'aria-pressed': String(v === view), onclick: () => { view = v; storage.set('view', v); draw(); } }, t('view.' + v)))),
         h('button', { type: 'button', class: 'btn filters-toggle', onclick: () => app.classList.toggle('show-filters') }, icon('filter'), t('filters'))),
     );
     if (focused) head.querySelector('input')?.focus();
-    redraw = null;
     stage.className = 'stage view-' + view;
+    map?.remove();
+    map = null;
     if (!list.length) return replace(stage, h('p', { class: 'empty' }, t(scope().length ? 'noMatch' : 'noData')));
     const key = list.some(isLinked) ? linkedKey() : null;
+    if (view === 'map') { map = drawMap(stage, list, ref, key); return; }
     if (view === 'gallery') return replace(stage, key, h('div', { class: 'cards' }, list.map((sp) => speciesCard(sp, ref === ALL))));
-    if (view === 'circle') return drawCircle(stage, data, collapsed, toggle);
-    redraw = () => { drawTree(stage, data, collapsed, toggle, ref === ALL); if (key) stage.prepend(key); };
-    redraw();
+    drawFolders(stage, root, collapsed, save, ref);
+    if (key) stage.append(key);
   }
   const save = () => storage.set('collapsed', [...collapsed]);
-  function toggle(key) { collapsed.has(key) ? collapsed.delete(key) : collapsed.add(key); save(); draw(); }
 
   function choose(next) {
     ref = next;
@@ -97,161 +98,149 @@ export default function explore(app, ctx) {
     const families = new Set(scope().map((sp) => sp.family));
     if (filters.family) { filters.family = filters.family.filter((f) => families.has(f)); if (!filters.family.length) delete filters.family; storage.set('filters', filters); }
     history.replaceState(null, '', refHref(next));
-    document.title = `${next === ALL ? t('allRefs') : refName(next)} · ${db.config.name}`;
+    document.title = `${next === ALL ? t('allRefs') : refName(next)} · ${siteTitle()}`;
     drawPanel(); draw();
   }
 
   replace(app, panel, h('section', { class: 'explore-main' }, bar, head, stage));
   drawPanel();
   draw();
-  let width = stage.clientWidth;
-  const ro = new ResizeObserver(() => { if (redraw && Math.abs(stage.clientWidth - width) > 8) { width = stage.clientWidth; redraw(); } });
-  ro.observe(stage);
-  return () => ro.disconnect();
+  return () => map?.remove();
 }
 
-// Feuilles de l'arbre = espèces, ou nœuds repliés.
-const isOpen = (n, collapsed) => n.children && !collapsed.has(n.key);
-const tips = (n) => (n.children ? n.children.reduce((x, c) => x + tips(c), 0) : 1);
-const href = (n) => (n.rank === 'species' ? `#/sp/${n.sp.id}` : n.rank === 'genus' ? taxonHref(n.family, n.name) : taxonHref(n.name));
+// --- Arborescence dépliable : référentiel › ordre › famille › genre › espèce.
+// Ordres d'après l'APG IV (data/taxa.json). Les branches repliées restent dans la page,
+// masquées : déplier ne redessine rien et le clavier garde sa place.
+const UNKNOWN = '~';
 
-function nodeToggle(n, collapsed, toggle, attrs) {
-  const open = isOpen(n, collapsed);
-  const act = () => toggle(n.key);
-  return s('g', { class: 'node', role: 'button', tabindex: 0, 'aria-expanded': String(!!open), 'aria-label': `${n.name} : ${t(open ? 'collapse' : 'expand')}`, ...attrs,
-    onclick: act, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } } },
-  s('circle', { r: 15, class: 'hit' }), s('circle', { r: 5.5, class: open ? 'dot' : 'dot closed' }));
-}
-
-const linkMark = (sp) => (isLinked(sp) ? s('tspan', { class: 'linked' }, '  ⇄ ', [...new Set(linksOf(sp).map((x) => refName(x.other.referential)))].join(', ')) : null);
-
-// --- Dendrogramme horizontal
-function drawTree(stage, data, collapsed, toggle, showRef) {
-  const W = Math.max(stage.clientWidth - 2, 720);
-  const x = [14, Math.min(96, W * 0.06), W * 0.34, W * 0.6];
-  const links = s('g', { class: 'links' });
-  const nodes = s('g', {});
-  let y = 34;
-  const ROW = 44;
-
-  function place(n, depth) {
-    if (!isOpen(n, collapsed)) { n.y = y + ROW / 2; y += ROW; } else {
-      n.children.forEach((c) => place(c, depth + 1));
-      n.y = (n.children[0].y + n.children.at(-1).y) / 2;
-    }
+function buildTree(families, ref) {
+  const orders = new Map();
+  for (const f of families) {
+    const o = db.taxa.orders[f.name] || UNKNOWN;
+    if (!orders.has(o)) orders.set(o, []);
+    orders.get(o).push(f);
   }
-  data.forEach((f, i) => { if (i) y += 12; place(f, 1); });
-  const root = { y: (data[0].y + data.at(-1).y) / 2 };
+  const count = (n) => (n.sp ? 1 : n.children.reduce((x, c) => x + count(c), 0));
+  const children = [...orders].sort(([a], [b]) => (a === UNKNOWN) - (b === UNKNOWN) || a.localeCompare(b))
+    .map(([name, fams]) => ({ rank: 'order', name, key: `o:${name}`, children: fams }));
+  const root = { rank: 'root', name: ref === ALL ? t('allRefs') : refName(ref), key: `r:${ref}`, children };
+  (function walk(n) { n.count = count(n); n.children?.forEach(walk); })(root);
+  return root;
+}
 
-  const elbow = (x0, y0, x1, y1) => {
-    const r = Math.min(7, Math.abs(y1 - y0) / 2, (x1 - x0) / 2);
-    const d = Math.sign(y1 - y0);
-    links.append(s('path', { d: Math.abs(y1 - y0) < 1 ? `M${x0} ${y0}H${x1}` : `M${x0} ${y0}V${y1 - d * r}Q${x0} ${y1} ${x0 + r} ${y1}H${x1}` }));
+const branchKeys = (n) => (n.children ? [n.key, ...n.children.flatMap(branchKeys)] : []);
+
+function drawFolders(stage, root, collapsed, save, ref) {
+  const showRef = ref === ALL;
+  const folder = (open) => s('svg', { viewBox: '0 0 20 16', class: 'fold', 'aria-hidden': 'true' },
+    s('path', { d: open ? 'M1 3.5V14h15.5l2.5-7H5L2.5 14M1 3.5V2h6l1.5 1.5H16V7' : 'M1 2h6l1.5 1.5H19V14H1z' }));
+  const rankTag = (n) => h('small', { class: 'rank' }, [t(`rank.${n.rank}`), n.rank === 'genus' && n.count === 1 ? null : t('nSpecies', { n: n.count })].filter(Boolean).join(' · '));
+  const label = (n) => {
+    if (n.rank === 'root') return h('span', { class: 'name root' }, n.name);
+    if (n.rank === 'order') return h('span', { class: 'name' }, n.name === UNKNOWN ? t('orderUnknown') : n.name);
+    if (n.rank === 'family') return h('a', { class: 'name', href: taxonHref(n.name, null, ref), tabindex: -1 }, n.name);
+    return h('a', { class: 'name', href: taxonHref(n.family, n.name, ref), tabindex: -1 }, h('em', { class: 'latin' }, n.name));
   };
 
-  function paint(n, depth, parent) {
-    const nx = x[depth];
-    elbow(x[depth - 1], parent.y, nx, n.y);
+  function item(n, level) {
     if (n.rank === 'species') {
-      const p = cover(n.sp);
-      const imgs = n.sp.photos.length;
-      nodes.append(s('a', { href: href(n), class: 'tip' },
-        s('rect', { x: nx - 4, y: n.y - ROW / 2 + 1, width: W - nx, height: ROW - 2, rx: 6, class: 'tip-bg' }),
-        s('circle', { cx: nx + 8, cy: n.y, r: 5, class: 'st-' + n.sp.status }, s('title', {}, statusLabel(n.sp.status))),
-        p ? s('image', { href: thumbUrl(p), x: nx + 24, y: n.y - 18, width: 48, height: 36, preserveAspectRatio: 'xMidYMid slice' }) : s('rect', { x: nx + 24, y: n.y - 18, width: 48, height: 36, class: 'ph' }),
-        s('text', { x: nx + 84, y: n.y - 2, class: isLinked(n.sp) ? 'latin linked' : 'latin' }, isLinked(n.sp) ? s('title', {}, linkedTitle(n.sp)) : null, fullName(n.sp)),
-        s('text', { x: nx + 84, y: n.y + 14, class: 'sub' }, [showRef ? refName(n.sp.referential) : null, ...(n.sp.codes || []).slice(0, 1), t('nPhotos', { n: imgs })].filter(Boolean).join('  ·  '), linkMark(n.sp))));
-      return;
+      const sp = n.sp;
+      const p = cover(sp);
+      const other = [...new Set(linksOf(sp).map((x) => refName(x.other.referential)))];
+      return h('li', { role: 'treeitem', 'aria-level': level, tabindex: -1, class: 'leaf', 'data-href': `#/sp/${sp.id}` },
+        h('div', { class: 'row' }, h('span', { class: 'tw' }),
+          h('span', { class: `dot st-${sp.status}`, title: statusLabel(sp.status) }),
+          p ? h('img', { class: 'mini', src: thumbUrl(p), alt: '', loading: 'lazy', decoding: 'async' }) : h('span', { class: 'mini' }),
+          h('span', { class: 'txt' }, h('a', { class: 'name', href: `#/sp/${sp.id}`, tabindex: -1 }, latin(sp), sp.authority ? h('span', { class: 'authority' }, ' ', sp.authority) : null),
+            h('small', { class: 'rank' }, [showRef ? refName(sp.referential) : null, ...(sp.codes || []).slice(0, 2), t('nPhotos', { n: sp.photos.length })].filter(Boolean).join(' · ')),
+            other.length ? h('small', { class: 'linked', title: linkedTitle(sp) }, '⇄ ', other.join(', ')) : null)));
     }
-    const open = isOpen(n, collapsed);
-    const count = tips(n);
-    const tx = nx + 13;
-    const order = n.rank === 'family' ? db.taxa.orders[n.name] : null;
-    nodes.append(s('a', { href: href(n), class: 'taxon ' + n.rank },
-      s('text', { x: tx, y: n.y - 7 }, n.name),
-      s('text', { x: tx, y: n.y + 17, class: 'sub' }, [order, t('nSpecies', { n: count })].filter(Boolean).join('  ·  '))));
-    if (open) { n.children.forEach((c) => paint(c, depth + 1, n)); links.append(s('path', { d: `M${nx} ${n.y}H${nx}` })); }
-    nodes.append(nodeToggle(n, collapsed, toggle, { transform: `translate(${nx} ${n.y})` }));
+    const open = !collapsed.has(n.key);
+    const group = h('ul', { role: 'group', hidden: !open }, n.children.map((c) => item(c, level + 1)));
+    const li = h('li', { role: 'treeitem', 'aria-level': level, 'aria-expanded': String(open), tabindex: -1, class: n.rank, 'data-key': n.key, 'data-href': n.rank === 'family' ? taxonHref(n.name, null, ref) : n.rank === 'genus' ? taxonHref(n.family, n.name, ref) : null },
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'tw', tabindex: -1, 'aria-hidden': 'true', onclick: (e) => { e.stopPropagation(); toggle(e.currentTarget.closest('li')); } }),
+        h('span', { class: 'fold-btn', onclick: (e) => toggle(e.currentTarget.closest('li')) }, folder(open)),
+        h('span', { class: 'txt' }, label(n), n.rank === 'root' ? h('small', { class: 'rank' }, t('nSpecies', { n: n.count })) : rankTag(n))),
+      group);
+    return li;
   }
-  data.forEach((f) => paint(f, 1, root));
 
-  const heads = [[x[1], 'family'], [x[2], 'genus'], [x[3], 'species']].map(([hx, k]) => s('text', { x: hx, y: 16, class: 'colhead' }, t(k)));
-  replace(stage, s('svg', { class: 'dendro', width: W, height: y + 20, viewBox: `0 0 ${W} ${y + 20}`, role: 'group', 'aria-label': t('view.tree') }, links, heads, nodes));
+  function toggle(li, want) {
+    const open = want ?? li.getAttribute('aria-expanded') !== 'true';
+    li.setAttribute('aria-expanded', String(open));
+    li.querySelector(':scope > ul').hidden = !open;
+    li.querySelector(':scope > .row .fold').replaceWith(folder(open));
+    const k = li.dataset.key;
+    if (open) collapsed.delete(k); else collapsed.add(k);
+    save();
+  }
+
+  const tree = h('ul', { class: 'ftree', role: 'tree', 'aria-label': t('view.tree') }, item(root, 1));
+  // Clavier : flèches haut/bas pour se déplacer, droite/gauche pour déplier/replier, Entrée pour ouvrir.
+  const visible = () => [...tree.querySelectorAll('[role=treeitem]')].filter((x) => x.offsetParent !== null);
+  const focus = (li) => { if (!li) return; tree.querySelectorAll('[tabindex="0"]').forEach((x) => x.setAttribute('tabindex', -1)); li.setAttribute('tabindex', 0); li.focus(); };
+  tree.addEventListener('click', (e) => { const li = e.target.closest('[role=treeitem]'); if (li) focus(li); });
+  tree.addEventListener('keydown', (e) => {
+    const li = e.target.closest('[role=treeitem]');
+    if (!li) return;
+    const all = visible();
+    const i = all.indexOf(li);
+    const branch = li.hasAttribute('aria-expanded');
+    const open = li.getAttribute('aria-expanded') === 'true';
+    const go = {
+      ArrowDown: () => focus(all[i + 1]), ArrowUp: () => focus(all[i - 1]), Home: () => focus(all[0]), End: () => focus(all.at(-1)),
+      ArrowRight: () => (branch && !open ? toggle(li, true) : branch ? focus(all[i + 1]) : null),
+      ArrowLeft: () => (branch && open ? toggle(li, false) : focus(li.parentElement.closest('[role=treeitem]'))),
+      Enter: () => (li.dataset.href ? (location.hash = li.dataset.href) : branch && toggle(li)),
+      ' ': () => (branch ? toggle(li) : li.dataset.href && (location.hash = li.dataset.href)),
+    }[e.key];
+    if (go) { e.preventDefault(); go(); }
+  });
+  tree.querySelector('[role=treeitem]').setAttribute('tabindex', 0);
+  const present = new Set([...tree.querySelectorAll('.leaf .dot')].map((d) => d.className.match(/st-(\S+)/)[1]));
+  const legend = h('ul', { class: 'legend tree-legend' }, Object.keys(db.vocab.status).filter((st) => present.has(st)).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st))));
+  replace(stage, tree, legend);
+  return { keys: branchKeys(root).filter((k) => k !== root.key) };
 }
 
-// --- Arbre circulaire, avec zoom et déplacement
-function drawCircle(stage, data, collapsed, toggle) {
-  const count = (n) => (isOpen(n, collapsed) ? n.children.reduce((x, c) => x + count(c), 0) : 1);
-  const total = data.reduce((x, f) => x + count(f), 0);
-  const gap = data.length > 1 ? Math.min(0.06, 1.2 / data.length) : 0;
-  const step = (Math.PI * 2 - gap * data.length) / Math.max(total, 3);
-  const R3 = Math.max(340, (total * 24) / (Math.PI * 2));
-  const R = [0, R3 * 0.48, R3 * 0.78, R3];
-  const links = s('g', { class: 'links' });
-  const nodes = s('g', {});
-  let a = -Math.PI / 2;
-  const place = (n) => {
-    if (!isOpen(n, collapsed)) { n.a = a + step / 2; a += step; } else { n.children.forEach(place); n.a = (n.children[0].a + n.children.at(-1).a) / 2; }
-  };
-  data.forEach((f) => { place(f); a += gap; });
-  const pt = (r, ang) => `${(r * Math.cos(ang)).toFixed(1)} ${(r * Math.sin(ang)).toFixed(1)}`;
+// --- Carte : un point par arbre dont la position est connue (distribution.occurrences de chaque fiche),
+// dans la couleur de son statut ; contour de la couleur des correspondances si l'espèce est reliée.
+const located = (sp) => (sp.distribution?.occurrences || []).filter((o) => Number.isFinite(o.lat) && Number.isFinite(o.lon));
 
-  function paint(n, depth, parent) {
-    const r0 = R[depth - 1];
-    const r1 = R[depth];
-    if (depth === 1) links.append(s('path', { d: `M0 0L${pt(r1, n.a)}` }));
-    else links.append(s('path', { d: `M${pt(r0, parent.a)}A${r0} ${r0} 0 0 ${n.a > parent.a ? 1 : 0} ${pt(r0, n.a)}L${pt(r1, n.a)}` }));
-    const deg = (n.a * 180) / Math.PI;
-    const flip = Math.cos(n.a) < 0;
-    const tip = n.rank === 'species';
-    const leaf = tip || !isOpen(n, collapsed);
-    const off = leaf ? 13 : 11;
-    const txt = tip ? fullName(n.sp) : n.name;
-    nodes.append(s('a', { href: href(n), class: tip ? 'tip' : 'taxon ' + n.rank, transform: `translate(${pt(r1, n.a)}) rotate(${flip ? deg + 180 : deg})` },
-      s('text', { x: (leaf ? 1 : -1) * (flip ? -1 : 1) * off, dy: leaf ? '0.35em' : '-0.5em', 'text-anchor': (leaf ? flip : !flip) ? 'end' : 'start', class: tip ? (isLinked(n.sp) ? 'latin linked' : 'latin') : '' }, tip && isLinked(n.sp) ? s('title', {}, linkedTitle(n.sp)) : null, txt, leaf && !tip ? `  (${tips(n)})` : '')));
-    if (tip) nodes.append(s('circle', { cx: r1 * Math.cos(n.a), cy: r1 * Math.sin(n.a), r: 5, class: 'st-' + n.sp.status }, s('title', {}, statusLabel(n.sp.status))));
-    else {
-      if (isOpen(n, collapsed)) n.children.forEach((c) => paint(c, depth + 1, n));
-      nodes.append(nodeToggle(n, collapsed, toggle, { transform: `translate(${pt(r1, n.a)})` }));
-    }
+function drawMap(stage, list, ref, key) {
+  const trees = list.flatMap((sp) => located(sp).map((o) => ({ sp, o })));
+  const missing = list.filter((sp) => !located(sp).length).length;
+  if (!trees.length || !window.L) { replace(stage, h('p', { class: 'empty' }, t('mapNone'))); return null; }
+  const present = new Set(trees.map(({ sp }) => sp.status));
+  const el = h('div', { class: 'map trees-map', role: 'region', 'aria-label': t('view.map') });
+  replace(stage, key, el, h('div', { class: 'map-foot' },
+    h('p', {}, [t('mapTrees', { n: trees.length }), missing ? t('mapMissing', { n: missing }) : null].filter(Boolean).join(' · ')),
+    h('ul', { class: 'legend' }, Object.keys(db.vocab.status).filter((st) => present.has(st)).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st))))));
+  const L = window.L;
+  const m = L.map(el, { scrollWheelZoom: false, preferCanvas: true });
+  // La molette zoome seulement après un clic sur la carte : la page reste facile à faire défiler.
+  m.once('focus click', () => m.scrollWheelZoom.enable());
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(m);
+  const css = getComputedStyle(document.documentElement);
+  const color = (st) => css.getPropertyValue(`--st-${st}`).trim() || css.getPropertyValue('--accent').trim();
+  const linked = css.getPropertyValue('--linked').trim();
+  for (const { sp, o } of trees) {
+    const ring = isLinked(sp);
+    L.circleMarker([o.lat, o.lon], { radius: 7, color: ring ? linked : '#fff', weight: ring ? 3 : 1.5, fillColor: color(sp.status), fillOpacity: 0.95 })
+      .bindTooltip(`${sp.genus} ${sp.species}`).bindPopup(() => popup(sp, o, ref === ALL), { minWidth: 220 }).addTo(m);
   }
-  data.forEach((f) => paint(f, 1, null));
-  nodes.append(s('circle', { r: 4, class: 'dot closed' }));
+  m.fitBounds(L.latLngBounds(trees.map(({ o }) => [o.lat, o.lon])).pad(0.15), { maxZoom: 12 });
+  return m;
+}
 
-  const half = R3 + 175;
-  const vb = { x: -half, y: -half, w: half * 2, h: half * 2 };
-  const svg = s('svg', { class: 'dendro circle', role: 'group', 'aria-label': t('view.circle') }, links, nodes);
-  const set = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  const zoom = (k, fx = 0.5, fy = 0.5) => {
-    const w = Math.max(half * 0.25, Math.min(half * 4, vb.w * k));
-    vb.x += (vb.w - w) * fx; vb.y += (vb.h - w) * fy; vb.w = vb.h = w; set();
-  };
-  svg.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const b = svg.getBoundingClientRect();
-    const side = Math.min(b.width, b.height);
-    zoom(e.deltaY > 0 ? 1.12 : 1 / 1.12, 0.5 + (e.clientX - b.left - b.width / 2) / side, 0.5 + (e.clientY - b.top - b.height / 2) / side);
-  }, { passive: false });
-  let drag = null;
-  svg.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }; });
-  svg.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    const dy = e.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-    if (!drag.moved) { drag.moved = true; svg.setPointerCapture(drag.id); }
-    const b = svg.getBoundingClientRect();
-    const k = vb.w / Math.min(b.width, b.height);
-    vb.x -= dx * k; vb.y -= dy * k; drag.x = e.clientX; drag.y = e.clientY; set();
-  });
-  const end = () => { if (drag?.moved) svg.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => { drag = null; }); };
-  svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', () => { drag = null; });
-  svg.addEventListener('dragstart', (e) => e.preventDefault());
-  set();
-  replace(stage, svg, h('div', { class: 'zoom-tools' },
-    h('button', { type: 'button', 'aria-label': t('zoomIn'), onclick: () => zoom(1 / 1.3) }, '+'),
-    h('button', { type: 'button', 'aria-label': t('zoomOut'), onclick: () => zoom(1.3) }, '−')),
-  h('ul', { class: 'legend' }, Object.keys(db.vocab.status).filter((st) => db.species.some((sp) => sp.status === st)).map((st) => h('li', {}, h('span', { class: 'status compact st-' + st }), statusLabel(st))),
-    data.some((f) => f.children.some((g) => g.children.some((x) => isLinked(x.sp)))) ? h('li', {}, linkedKey()) : null));
+function popup(sp, o, showRef) {
+  const p = cover(sp);
+  return h('div', { class: 'map-pop' },
+    p ? h('a', { href: `#/sp/${sp.id}`, tabindex: -1 }, h('img', { src: thumbUrl(p), alt: '' })) : null,
+    h('div', {},
+      h('a', { href: `#/sp/${sp.id}` }, latin(sp)),
+      h('small', {}, [sp.family, showRef ? refName(sp.referential) : null, statusLabel(sp.status)].filter(Boolean).join(' · ')),
+      h('small', {}, [o.locality, o.voucher, o.precision_m ? `± ${range(o.precision_m, 'm')}` : null].filter(Boolean).join(' · ') || null),
+      h('small', { class: 'coords' }, `${o.lat}, ${o.lon}`)));
 }

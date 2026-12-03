@@ -1,4 +1,4 @@
-# Morpho
+# Morpho — Amazonian tree morphospecies
 
 Atlas collaboratif des morphoespèces d’arbres : arborescence famille › genre › espèce, fiches illustrées et comparaison de photos.
 
