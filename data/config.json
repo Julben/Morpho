@@ -9,5 +9,10 @@
   "repo": "",
   "branch": "main",
   "defaultLang": "fr",
-  "defaultReferential": "guyafor"
+  "defaultReferential": "guyafor",
+  "credit": {
+    "name": "Julien DEMARET",
+    "org": "CIRAD",
+    "url": "https://www.cirad.fr/"
+  }
 }

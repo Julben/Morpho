@@ -10,6 +10,8 @@ import { installerText } from '../installer.js';
 
 const MAX_PX = 2400;
 let draft = null; // conservé pendant la session, y compris en changeant de langue
+let offDrop = null; // écouteurs du glisser-déposer, retirés en quittant la page
+const IMAGE = /^image\/(jpeg|png|webp)$/;
 
 export default function contribute(app, ctx, editId) {
   const original = editId ? db.byId.get(editId) : null;
@@ -18,6 +20,7 @@ export default function contribute(app, ctx, editId) {
   app.className = '';
   document.title = `${t('nav.contribute')} · ${siteTitle()}`;
   let textLang = getLang();
+  let addPhotos = null;
 
   const preview = h('pre', { class: 'json', tabindex: 0, 'aria-label': 'JSON' });
   const problems = h('ul', { class: 'problems' });
@@ -146,17 +149,26 @@ export default function contribute(app, ctx, editId) {
         field('px / cm', h('input', { type: 'number', step: 'any', value: p.px_per_cm ?? '', oninput: (e) => { p.px_per_cm = e.target.value === '' ? null : parseFloat(e.target.value); changed(); } }), t('pxPerCmHint')),
         field(t('caption'), area(p, 'caption')),
         iconButton('trash', t('remove'), () => { rec.photos.splice(i, 1); draw(); changed(); }))),
-      h('label', { class: 'btn' }, icon('plus'), t('addPhotos'), h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true, class: 'sr', onchange: async (e) => {
-        const prev = rec.photos.at(-1);
-        for (const file of e.target.files) {
-          try {
-            const bmp = await createImageBitmap(file);
-            rec.photos.push({ _file: file, _url: URL.createObjectURL(file), _k: Math.min(1, MAX_PX / Math.max(bmp.width, bmp.height)), organ: '', author: prev?.author || '', license: prev?.license || LICENSE });
-            bmp.close();
-          } catch { toast(`${t('imageError')} ${file.name}`); }
-        }
-        draw(); changed();
-      } })), h('p', { class: 'hint' }, t('photoHint')));
+      // Zone de dépôt : glisser des photos (ici ou n'importe où sur la page) ou cliquer pour les choisir.
+      h('label', { class: 'drop' }, h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', multiple: true, class: 'sr', onchange: async (e) => { await addPhotos([...e.target.files]); e.target.value = ''; } }),
+        icon('upload'), h('b', {}, t('dropPhotos')), h('small', {}, t('dropOr'))),
+      h('p', { class: 'hint' }, t('photoHint')));
+    };
+    addPhotos = async (files) => {
+      const prev = rec.photos.at(-1);
+      let n = 0;
+      for (const file of files) {
+        try {
+          if (!IMAGE.test(file.type)) throw new Error(file.type);
+          const bmp = await createImageBitmap(file);
+          rec.photos.push({ _file: file, _url: URL.createObjectURL(file), _k: Math.min(1, MAX_PX / Math.max(bmp.width, bmp.height)), organ: '', author: prev?.author || '', license: prev?.license || LICENSE });
+          bmp.close();
+          n++;
+        } catch { toast(`${t('imageError')} ${file.name}`); }
+      }
+      if (!n) return;
+      draw(); changed();
+      toast(t('photosAdded', { n }));
     };
     draw();
     return box;
@@ -210,7 +222,31 @@ export default function contribute(app, ctx, editId) {
       h('details', {}, h('summary', {}, 'JSON'), preview),
       h('button', { type: 'button', class: 'link', onclick: () => { draft = null; contribute(app, ctx, editId); } }, t('resetForm'))))));
   changed();
-  return null;
+
+  // Des photos lâchées n'importe où sur la page sont ajoutées à la fiche (le navigateur ne quitte pas le formulaire).
+  offDrop?.();
+  const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+  const over = (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; document.body.classList.add('dragging'); };
+  const leave = (e) => { if (!e.relatedTarget) document.body.classList.remove('dragging'); };
+  const drop = (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    document.body.classList.remove('dragging');
+    const sec = form.querySelector('.drop').closest('details');
+    sec.open = true;
+    addPhotos([...e.dataTransfer.files]).then(() => sec.querySelector('.drop')?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  };
+  window.addEventListener('dragover', over);
+  window.addEventListener('dragleave', leave);
+  window.addEventListener('drop', drop);
+  offDrop = () => {
+    window.removeEventListener('dragover', over);
+    window.removeEventListener('dragleave', leave);
+    window.removeEventListener('drop', drop);
+    document.body.classList.remove('dragging');
+    offDrop = null;
+  };
+  return offDrop;
 }
 
 function fresh(original) {
