@@ -1,0 +1,78 @@
+{
+  "id": "morphotaxons-fg-eriotheca-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Malvaceae",
+  "genus": "Eriotheca",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eriotheca-sp-a-fg/twig-hh621o.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2173"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eriotheca-sp-a-fg/venation-ofqxy6.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2173"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eriotheca-sp-a-fg/venation-flhifr.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2173"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eriotheca-sp-a-fg/venation-esvt5w.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2173"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eriotheca-sp-a-fg/petiole-zsdzwd.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2173"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2173",
+      "herbarium": "CAY",
+      "locality": "Monts d'Arawa"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.815,
+        "lon": -53.363,
+        "locality": "Monts d'Arawa",
+        "voucher": "Molino 2173"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ARW1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

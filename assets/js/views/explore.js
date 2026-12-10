@@ -1,7 +1,7 @@
 import { h, icon, norm, replace, s, storage } from '../util.js';
 import { range, t } from '../i18n.js';
 import { ALL, cover, currentRef, db, inRef, isLinked, label, linksOf, multiRef, refName, searchText, setRef, siteTitle, statusLabel, thumbUrl, traitValue, tree, validRef } from '../store.js';
-import { latin, linkedKey, linkedTitle, speciesCard, taxonHref } from '../parts.js';
+import { genusName, latin, linkedKey, linkedTitle, speciesCard, taxonHref } from '../parts.js';
 import { refBar, refHref } from '../links.js';
 
 const VIEWS = ['tree', 'gallery', 'map'];
@@ -139,7 +139,7 @@ function drawFolders(stage, root, collapsed, save, ref) {
     if (n.rank === 'root') return h('span', { class: 'name root' }, n.name);
     if (n.rank === 'order') return h('span', { class: 'name' }, n.name === UNKNOWN ? t('orderUnknown') : n.name);
     if (n.rank === 'family') return h('a', { class: 'name', href: taxonHref(n.name, null, ref), tabindex: -1 }, n.name);
-    return h('a', { class: 'name', href: taxonHref(n.family, n.name, ref), tabindex: -1 }, h('em', { class: 'latin' }, n.name));
+    return h('a', { class: 'name', href: taxonHref(n.family, n.name, ref), tabindex: -1 }, h('em', { class: 'latin' }, genusName(n.name)));
   };
 
   function item(n, level) {

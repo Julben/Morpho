@@ -1,0 +1,58 @@
+{
+  "id": "morphotaxons-fg-caraipa-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Calophyllaceae",
+  "genus": "Caraipa",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-caraipa-sp-a-fg/herbarium-omdcf4.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3117 · CAY167031"
+    },
+    {
+      "src": "photos/morphotaxons-fg-caraipa-sp-a-fg/herbarium-rdlyhc.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3117 · CAY167030"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "3117",
+      "herbarium": "CAY",
+      "locality": "Rivière Grand Inini",
+      "barcode": "CAY167030, CAY167031"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.4,
+        "lon": -53.5,
+        "locality": "Rivière Grand Inini",
+        "voucher": "Sabatier 3117"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

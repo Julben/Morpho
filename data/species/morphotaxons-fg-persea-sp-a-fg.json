@@ -1,0 +1,123 @@
+{
+  "id": "morphotaxons-fg-persea-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lauraceae",
+  "genus": "Persea",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-d7cqfu.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-z4992a.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-pqowfv.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-4qzazz.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-yp46mt.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/twig-uqqyxc.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-40fqxk.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-bgj00x.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-5fr971.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-qpqg78.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-yhxwq7.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/venation-o3ei3t.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-persea-sp-a-fg/herbarium-etns8i.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2096 · CAY056355"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2096",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY056355"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Molino 2096"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

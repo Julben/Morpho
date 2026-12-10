@@ -1,0 +1,144 @@
+{
+  "id": "morphotaxons-fg-ormosia-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Fabaceae",
+  "genus": "Ormosia",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "PMT1-55"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-wtgnd2.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-trs0l6.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-mj6cr6.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-mw40oo.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-bsubz8.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/twig-5ffhah.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-cbq7qc.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-lna2y1.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-ebu8bp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-72d26m.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-514amq.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-ntzydu.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-2iw2dv.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/venation-xgkx1v.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/petiole-rvesnq.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-a-fg/herbarium-q14lnd.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4853 · CAY112115"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4853",
+      "herbarium": "CAY",
+      "locality": "Petites Montagnes Tortue",
+      "barcode": "CAY112115"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.317,
+        "lon": -52.229,
+        "locality": "Petites Montagnes Tortue",
+        "voucher": "Sabatier 4853"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

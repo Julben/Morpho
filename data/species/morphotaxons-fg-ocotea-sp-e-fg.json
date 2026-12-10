@@ -1,0 +1,155 @@
+{
+  "id": "morphotaxons-fg-ocotea-sp-e-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lauraceae",
+  "genus": "Ocotea",
+  "species": "sp.E-FG",
+  "authority": "Werff",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-k89ip0.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-ltg0cd.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-urov82.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-8etl95.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-3vql79.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-5mbj2t.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-vwb3c9.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-69prp5.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/twig-hkg20a.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-pvgi1k.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-jcl9pr.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-1olowq.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-7waytp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-xljc16.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/venation-an4fr6.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-e-fg/petiole-pild37.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2495"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "2495",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Sabatier 2495"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

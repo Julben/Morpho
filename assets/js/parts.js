@@ -1,7 +1,7 @@
 // Éléments d'interface communs à plusieurs pages.
 import { h, icon, toast } from './util.js';
 import { getLang, language, ml, t } from './i18n.js';
-import { MAX_SELECTION, cover, currentRef, fullName, getSelection, isLinked, linkedNames, multiRef, refName, onSelection, organLabel, statusLabel, thumbUrl, toggleSelection } from './store.js';
+import { MAX_SELECTION, cover, currentRef, fullName, getSelection, isIndet, isLinked, linkedNames, multiRef, refName, onSelection, organLabel, statusLabel, thumbUrl, toggleSelection } from './store.js';
 
 // Nom coloré si l'espèce correspond à celle d'un autre référentiel.
 export const linkedTitle = (sp) => (isLinked(sp) ? t('linkedTo', { names: linkedNames(sp) }) : null);
@@ -9,7 +9,9 @@ export const linkedTitle = (sp) => (isLinked(sp) ? t('linkedTo', { names: linked
 // codes de morphoespèce restent en romain, seuls le genre et les épithètes sont en italique.
 const QUALIFIER = /^(sp|spp|cf|aff|nov|var|subsp|ssp|f|forma|ined|indet|morpho|gr|agg)$/i;
 export const epithet = (text) => String(text || '').split(/(\s+)/).map((w) => (!w.trim() || (/^[a-z][a-z-]+$/.test(w) && !QUALIFIER.test(w)) ? w : h('span', { class: 'rom' }, w)));
-export const latin = (sp, tag = 'em') => h(tag, { class: ['latin', isLinked(sp) && 'linked'], title: linkedTitle(sp) }, sp.genus, ' ', epithet(sp.species));
+// « Indet. » (genre non déterminé) n'est pas un nom latin : en romain.
+export const genusName = (g) => (isIndet(g) ? h('span', { class: 'rom' }, g) : g);
+export const latin = (sp, tag = 'em') => h(tag, { class: ['latin', isLinked(sp) && 'linked'], title: linkedTitle(sp) }, isIndet(sp.genus) ? h('span', { class: 'rom' }, `${sp.family} ${sp.genus}`) : sp.genus, ' ', epithet(sp.species));
 // Nom du référentiel, utile seulement s'il y en a plusieurs.
 export const refTag = (sp) => (multiRef() ? h('small', { class: 'ref-tag' }, refName(sp.referential)) : null);
 export const linkedKey = () => h('p', { class: 'linked-key' }, h('span', { class: 'linked-dot' }), t('linkKey'));

@@ -1,0 +1,50 @@
+{
+  "id": "morphotaxons-fg-sloanea-sp-d-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.D-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-d-fg/herbarium-e2y527.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Richard 674"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Richard",
+      "number": "674",
+      "herbarium": "CAY",
+      "locality": "Pic Coudreau"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.25,
+        "lon": -54.33,
+        "locality": "Pic Coudreau",
+        "voucher": "Richard 674"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

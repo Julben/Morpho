@@ -1,0 +1,107 @@
+{
+  "id": "morphotaxons-fg-myrtaceae-indet-sp-b-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Indet.",
+  "species": "sp.B-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "codes": [
+    "SRV1-426"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/twig-82k4rl.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/twig-yqf8uk.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/twig-7x1rcs.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/twig-wtg7fb.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/venation-cjehsf.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/venation-ydfda2.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/venation-or1ngu.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/venation-qmz56w.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/venation-a3lkpm.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-myrtaceae-indet-sp-b-fg/herbarium-9w8zj8.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5411"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "5411",
+      "herbarium": "CAY",
+      "locality": "Savane-roche Virginie"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.186,
+        "lon": -52.138,
+        "locality": "Savane-roche Virginie",
+        "voucher": "Sabatier 5411"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv SRV1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "morphotaxons-fg-symphonia-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Clusiaceae",
+  "genus": "Symphonia",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-symphonia-sp-a-fg/fruit-g8acak.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "caption": {
+        "fr": "Symphonia globulifera (à gauche) et Symphonia sp.A-FG (à droite)",
+        "pt": "Symphonia globulifera (à esquerda) e Symphonia sp.A-FG (à direita)",
+        "es": "Symphonia globulifera (a la izquierda) y Symphonia sp.A-FG (a la derecha)",
+        "en": "Symphonia globulifera (left) and Symphonia sp.A-FG (right)"
+      }
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": []
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

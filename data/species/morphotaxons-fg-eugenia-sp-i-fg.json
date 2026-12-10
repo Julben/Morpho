@@ -1,0 +1,50 @@
+{
+  "id": "morphotaxons-fg-eugenia-sp-i-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.I-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-i-fg/herbarium-6kixzq.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 858"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "858",
+      "herbarium": "CAY",
+      "locality": "route de St Laurent km175"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.5,
+        "lon": -54.03,
+        "locality": "route de St Laurent km175",
+        "voucher": "Sabatier 858"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées base CAY."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

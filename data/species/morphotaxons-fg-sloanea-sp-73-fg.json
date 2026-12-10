@@ -1,0 +1,221 @@
+{
+  "id": "morphotaxons-fg-sloanea-sp-73-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.73-FG",
+  "authority": "Engel",
+  "status": "morphospecies",
+  "codes": [
+    "Cambior358",
+    "GalbaoP5A33",
+    "GalbaoP5A34",
+    "GalbaoP5A35",
+    "GalbaoP5A36",
+    "GalbaoP6C17",
+    "GalbaoP6D17",
+    "SRV1-366",
+    "SRV3-9"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/habit-k8w7if.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/habit-i21292.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/habit-9jik07.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/base-dsq61m.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/base-rmvy35.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/bark-p4waey.jpg",
+      "organ": "bark",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/slash-zh7bky.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/slash-0abcqu.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/slash-ks4sn2.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/slash-st00j6.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/slash-54fbrx.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/twig-re1000.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/twig-9046e0.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/twig-pp8j7q.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/twig-5xgn8s.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/twig-a0eh8m.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-etl7kq.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-vt2jfy.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-wav6ft.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-jltwjy.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-1ugzf9.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-rzpqpd.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-auu9pc.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-b4b5l1.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-j5f2lo.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-gkdcyd.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-73-fg/venation-slqqic.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.55868,
+        "lon": -52.20067,
+        "locality": "Cambior"
+      },
+      {
+        "lat": 3.61,
+        "lon": -53.29,
+        "locality": "Mont Galbao"
+      },
+      {
+        "lat": 4.186,
+        "lon": -52.138,
+        "locality": "Savane-roche Virginie"
+      },
+      {
+        "lat": 4.192,
+        "lon": -52.152,
+        "locality": "Savane-roche Virginie"
+      }
+    ],
+    "notes": {
+      "fr": "Coord au pif un peu aprés camp caiman ; Coordonnées mont Galbao internet ; Coordonnées Guyadiv SRV1 |Catostemma commune dans Guyadiv ; Coordonnées Guyadiv SRV3 |Catostemma commune dans Guyadiv."
+    }
+  },
+  "references": [
+    {
+      "citation": "Guyafor (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

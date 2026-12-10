@@ -1,0 +1,213 @@
+{
+  "id": "morphotaxons-fg-tachigali-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Fabaceae",
+  "genus": "Tachigali",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-3s4vws.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-tzq45o.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-nzb4rl.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-6aqvne.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-i7rsba.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-ke3sv3.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-d9r55q.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-vuor0o.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-kpzq8u.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-sknh9c.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-m7u5jj.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/twig-4e1e6r.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-iym5mg.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-97qjbc.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-o1yp43.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-phcgnr.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-rnrrvm.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-4t3m7h.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-8evn0f.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-e726kb.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-h9mkfb.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-1vm6r4.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-w2d8if.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-45o8ae.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-9901tm.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/venation-rjutxx.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/fruit-oguhcu.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-tachigali-sp-a-fg/herbarium-tn783l.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2842 · CAY042966"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "2842",
+      "herbarium": "CAY",
+      "locality": "Nouragues research station",
+      "barcode": "CAY042966"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station",
+        "voucher": "Sabatier 2842"
+      }
+    ],
+    "notes": {
+      "fr": "Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

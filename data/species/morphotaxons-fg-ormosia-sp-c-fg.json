@@ -1,0 +1,58 @@
+{
+  "id": "morphotaxons-fg-ormosia-sp-c-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Fabaceae",
+  "genus": "Ormosia",
+  "species": "sp.C-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-c-fg/herbarium-lkefc7.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Moretti 358 · CAY198646"
+    },
+    {
+      "src": "photos/morphotaxons-fg-ormosia-sp-c-fg/herbarium-q75d9i.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Moretti 358 · CAY024909"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Moretti",
+      "number": "358",
+      "herbarium": "CAY",
+      "locality": "Antécume-Pata",
+      "barcode": "CAY024909, CAY198646"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.3,
+        "lon": -54.07,
+        "locality": "Antécume-Pata",
+        "voucher": "Moretti 358"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

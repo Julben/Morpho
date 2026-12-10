@@ -1,0 +1,50 @@
+{
+  "id": "morphotaxons-fg-ocotea-sp-b-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lauraceae",
+  "genus": "Ocotea",
+  "species": "sp.B-FG",
+  "authority": "Chanderbali",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-ocotea-sp-b-fg/herbarium-db70ap.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2248"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "2248",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Sabatier 2248"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

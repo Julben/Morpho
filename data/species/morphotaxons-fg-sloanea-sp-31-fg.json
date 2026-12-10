@@ -1,0 +1,94 @@
+{
+  "id": "morphotaxons-fg-sloanea-sp-31-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.31-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "ITO2-B3"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/twig-akr8qu.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/twig-kdkfj0.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/twig-k2pr09.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/twig-cmwjlz.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/venation-14ki7u.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/venation-oxbj3k.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-31-fg/venation-9qc1d2.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2848"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2848",
+      "herbarium": "CAY(?)",
+      "locality": "Mont Itoupé"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.02,
+        "lon": -53.09,
+        "locality": "Mont Itoupé",
+        "voucher": "Molino 2848"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ITO2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Guyadiv (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

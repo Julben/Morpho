@@ -1,0 +1,51 @@
+{
+  "id": "morphotaxons-fg-casearia-sp-d-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Salicaceae",
+  "genus": "Casearia",
+  "species": "sp.D-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-casearia-sp-d-fg/herbarium-bhcl4d.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 2280 · CAY114014"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "2280",
+      "herbarium": "CAY",
+      "locality": "Crique Cacao",
+      "barcode": "CAY114014"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.33,
+        "lon": -53.2,
+        "locality": "Crique Cacao",
+        "voucher": "Prévost 2280"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "morphotaxons-fg-sloanea-sp-70-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.70-FG",
+  "authority": "Engel",
+  "status": "morphospecies",
+  "codes": [
+    "PAR6-C3-389"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-70-fg/herbarium-1kizsv.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-70-fg/herbarium-h5lxyp.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.272,
+        "lon": -52.925,
+        "locality": "Paracou research station"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PAR6."
+    }
+  },
+  "references": [
+    {
+      "citation": "Guyafor (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

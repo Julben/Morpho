@@ -1,0 +1,50 @@
+{
+  "id": "morphotaxons-fg-eugenia-sp-m-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.M-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-m-fg/herbarium-i8ve45.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4780"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4780",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Sabatier 4780"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

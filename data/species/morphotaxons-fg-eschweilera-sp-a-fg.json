@@ -1,0 +1,175 @@
+{
+  "id": "morphotaxons-fg-eschweilera-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lecythidaceae",
+  "genus": "Eschweilera",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MPB1-43",
+    "MPB3-666",
+    "PG0700C1"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/twig-rmaytt.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/twig-bw6zng.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/twig-8e0se7.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/twig-nq5e1e.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/twig-bzt34x.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-ql9gei.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-vqg8ls.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-i5ucjp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-hc7o15.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-bjizlz.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-a97eub.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-x3gron.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861 · CAY065604"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-p7nhwe.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4861 · CAY065605"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-nkb5i9.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/venation-pepvpw.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-a-fg/herbarium-yxwaww.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4765 · CAY035594"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4765",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY035594"
+    },
+    {
+      "collector": "Sabatier",
+      "number": "4861",
+      "herbarium": "CAY",
+      "locality": "Montagne Plomb",
+      "barcode": "CAY065604, CAY065605"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Sabatier 4765"
+      },
+      {
+        "lat": 5.003,
+        "lon": -52.933,
+        "locality": "Montagne Plomb"
+      },
+      {
+        "lat": 5.032,
+        "lon": -52.941,
+        "locality": "Montagne Plomb",
+        "voucher": "Sabatier 4861"
+      },
+      {
+        "lat": 5.033,
+        "lon": -52.943,
+        "locality": "Forêt domaniale de Crique Plomb"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2 ; Coordonnées Guyadiv MPB1 ; Coordonnées Guyadiv MPB3 ; Coordonnées Guyadiv PG07."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

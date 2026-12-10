@@ -1,0 +1,58 @@
+{
+  "id": "morphotaxons-fg-eugenia-sp-k-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.K-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-k-fg/herbarium-s7szo1.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Villiers 1873"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-k-fg/herbarium-d135uf.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Villiers 1873 · CAY090057"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Villiers",
+      "number": "1873",
+      "herbarium": "CAY",
+      "locality": "Rivière Arataye - Saut Pararé - Réserve des Nouragues",
+      "barcode": "CAY090057"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.028,
+        "lon": -52.678,
+        "locality": "Rivière Arataye - Saut Pararé - Réserve des Nouragues",
+        "voucher": "Villiers 1873"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv LTN1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

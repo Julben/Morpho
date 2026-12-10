@@ -1,0 +1,51 @@
+{
+  "id": "morphotaxons-fg-endlicheria-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lauraceae",
+  "genus": "Endlicheria",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-endlicheria-sp-a-fg/herbarium-qgcoug.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2803 · CAY111676"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2803",
+      "herbarium": "CAY",
+      "locality": "Mont Itoupé",
+      "barcode": "CAY111676"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.022,
+        "lon": -53.091,
+        "locality": "Mont Itoupé",
+        "voucher": "Molino 2803"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ITO1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

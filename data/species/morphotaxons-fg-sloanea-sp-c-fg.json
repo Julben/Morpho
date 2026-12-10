@@ -1,0 +1,143 @@
+{
+  "id": "morphotaxons-fg-sloanea-sp-c-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.C-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "Itoupé_P6D01",
+    "NOU10L253",
+    "NOU15L413"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-n5qxuz.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-y5azcd.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-7bywg1.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-21xnq3.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-wlntqn.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-lkh0mg.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-y5hf06.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/habit-qy2byd.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/base-fkrcpv.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/base-wfmgoj.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/base-f2ulq6.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/base-21xnq3.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/base-wlntqn.jpg",
+      "organ": "base",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-sloanea-sp-c-fg/herbarium-2m05rl.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 5014"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "5014",
+      "herbarium": "CAY",
+      "locality": "Savane-roche Virginie"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.022,
+        "lon": -53.091,
+        "locality": "Mont Itoupé"
+      },
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station, Inselberg"
+      },
+      {
+        "lat": 4.186,
+        "lon": -52.138,
+        "locality": "Savane-roche Virginie",
+        "voucher": "Prévost 5014"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ITO1 ; Coordonnées Guyadiv du GP ; Coordonnées Guyadiv SRV1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

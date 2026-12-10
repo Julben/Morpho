@@ -1,0 +1,70 @@
+{
+  "id": "morphotaxons-fg-eugenia-sp-f-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.F-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-f-fg/herbarium-is27jw.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Paget 201 · CAY019505"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-f-fg/herbarium-sff7e9.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Loubry 2392"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Paget",
+      "number": "201",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY019505"
+    },
+    {
+      "collector": "Loubry",
+      "number": "2392",
+      "herbarium": "CAY",
+      "locality": "Organabo"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Paget 201"
+      },
+      {
+        "lat": 5.32,
+        "lon": -53.3,
+        "locality": "Organabo",
+        "voucher": "Loubry 2392"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2 ; Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

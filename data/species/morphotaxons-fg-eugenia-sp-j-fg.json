@@ -1,0 +1,136 @@
+{
+  "id": "morphotaxons-fg-eugenia-sp-j-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.J-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-7wkez5.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-7k430g.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-8i39yq.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-y80x16.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-bj264n.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/twig-93kv4f.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-6d3rwo.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-jyu9t2.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-4kjcvh.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-403eky.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-mpym5j.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-ymwuk4.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/venation-an1j50.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/herbarium-c70nxw.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Larpin 687"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eugenia-sp-j-fg/herbarium-5un0uv.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Larpin 687 · CAY090053"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Larpin",
+      "number": "687",
+      "herbarium": "CAY",
+      "locality": "Nouragues research station",
+      "barcode": "CAY090053"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station",
+        "voucher": "Larpin 687"
+      }
+    ],
+    "notes": {
+      "fr": "Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,150 @@
+{
+  "id": "morphotaxons-fg-quiina-sp-a-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Ochnaceae",
+  "genus": "Quiina",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MC87-133"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-grpyum.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2661"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-dfmqaz.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2661"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-f4vhj8.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-ad2xd8.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-n4xu69.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-a1ttkn.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-dpohqq.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-m4kjnw.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/twig-le610k.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/stipule-f4kgfo.jpg",
+      "organ": "stipule",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/stipule-eibhiw.jpg",
+      "organ": "stipule",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/stipule-whe1k7.jpg",
+      "organ": "stipule",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/stipule-dvz1fu.jpg",
+      "organ": "stipule",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/stipule-6viuk5.jpg",
+      "organ": "stipule",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/venation-b10nre.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-quiina-sp-a-fg/venation-r006lw.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2661",
+      "herbarium": "CAY",
+      "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 90"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.057,
+        "lon": -52.086,
+        "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 90",
+        "voucher": "Molino 2661"
+      },
+      {
+        "lat": 4.057,
+        "lon": -52.086,
+        "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 91",
+        "voucher": "Molino 2661"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MC87a."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

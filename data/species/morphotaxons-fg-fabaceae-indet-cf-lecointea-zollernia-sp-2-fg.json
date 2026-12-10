@@ -1,0 +1,81 @@
+{
+  "id": "morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Fabaceae",
+  "genus": "Indet.",
+  "species": "(cf Lecointea-Zollernia) sp.2-FG",
+  "authority": "Engel",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/twig-8nx8di.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/venation-6i2cfu.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/venation-bd9wbu.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/venation-j1ytnv.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/venation-s8cyci.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/venation-njy81g.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/petiole-g0bp8h.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-fabaceae-indet-cf-lecointea-zollernia-sp-2-fg/petiole-70c7kz.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.584,
+        "lon": -53.311,
+        "locality": "Montagne de la Trinité"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv TRIE1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Guyafor (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

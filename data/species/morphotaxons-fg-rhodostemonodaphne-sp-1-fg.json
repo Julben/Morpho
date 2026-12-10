@@ -1,0 +1,120 @@
+{
+  "id": "morphotaxons-fg-rhodostemonodaphne-sp-1-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lauraceae",
+  "genus": "Rhodostemonodaphne",
+  "species": "sp.1-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-vp6kvi.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-zd3s0r.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-b20rz7.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-fre788.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-5q84ik.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-1gnbiu.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-eamrdj.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-7a1l91.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/twig-mk29ib.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-icjf46.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-o9ci60.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-wopou9.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-9ab21b.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-keqo6k.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-55z4ip.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-rhodostemonodaphne-sp-1-fg/venation-icvyvl.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": []
+  },
+  "references": [
+    {
+      "citation": "Guyadiv (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

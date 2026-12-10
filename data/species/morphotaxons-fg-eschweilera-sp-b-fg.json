@@ -1,0 +1,130 @@
+{
+  "id": "morphotaxons-fg-eschweilera-sp-b-fg",
+  "referential": "morphotaxons-fg",
+  "family": "Lecythidaceae",
+  "genus": "Eschweilera",
+  "species": "sp.B-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MPB6-189",
+    "MPB7-277",
+    "MPB8-311",
+    "MPB8-52"
+  ],
+  "photos": [
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/twig-n7vexq.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/twig-0uqyg9.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/twig-gkkgg9.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/venation-at2lze.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/venation-k5j165.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/venation-06t9s9.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/petiole-dd7d9l.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/herbarium-yvk6ls.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2150 · CAY071567"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/herbarium-s5hcq9.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4945 · CAY072480"
+    },
+    {
+      "src": "photos/morphotaxons-fg-eschweilera-sp-b-fg/herbarium-nghhfu.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4945 · CAY072481"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2150",
+      "herbarium": "CAY",
+      "locality": "Montagne Plomb",
+      "barcode": "CAY071567"
+    },
+    {
+      "collector": "Sabatier",
+      "number": "4945",
+      "herbarium": "CAY",
+      "locality": "Montagne Plomb",
+      "barcode": "CAY072480, CAY072481"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.996,
+        "lon": -52.953,
+        "locality": "Montagne Plomb"
+      },
+      {
+        "lat": 5.007,
+        "lon": -52.947,
+        "locality": "Montagne Plomb"
+      },
+      {
+        "lat": 4.989,
+        "lon": -53.005,
+        "locality": "Montagne Plomb",
+        "voucher": "Molino 2150"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB6 ; Coordonnées Guyadiv MPB7 ; Coordonnées Guyadiv MPB8."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -42,7 +42,9 @@ export async function load() {
   }
 }
 
-export const fullName = (sp) => `${sp.genus} ${sp.species}`;
+// Genre non déterminé : la famille précède « Indet. » (« Lauraceae Indet. sp.F-FG »).
+export const isIndet = (g) => /^indet\.?$/i.test(g);
+export const fullName = (sp) => `${isIndet(sp.genus) ? `${sp.family} ` : ''}${sp.genus} ${sp.species}`;
 
 // Étiquette traduite d'une valeur de vocabulaire.
 export const label = (entry) => (entry ? entry[getLang()] || entry.en || entry.fr : '');
