@@ -1,0 +1,51 @@
+{
+  "id": "guyafor-abarema-jupunba-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Abarema",
+  "species": "(Jupunba) sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-abarema-jupunba-sp-a-fg/herbarium-k4z3oi.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4425 · CAY107529"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4425",
+      "herbarium": "CAY",
+      "locality": "Dorlin",
+      "barcode": "CAY107529"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.45,
+        "lon": -53.33,
+        "locality": "Dorlin",
+        "voucher": "Sabatier 4425"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

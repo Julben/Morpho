@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-lauraceae-indet-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Indet.",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MC87-175"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-lauraceae-indet-sp-a-fg/herbarium-2505r6.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Grenand 3521"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Grenand",
+      "number": "3521",
+      "herbarium": "CAY",
+      "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 92"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.057,
+        "lon": -52.086,
+        "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 92",
+        "voucher": "Grenand 3521"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MC87a."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

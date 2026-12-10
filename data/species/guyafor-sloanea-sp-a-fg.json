@@ -1,0 +1,110 @@
+{
+  "id": "guyafor-sloanea-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/habit-4mj9k7.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/habit-y3ulgk.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/habit-ayg63o.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/bark-i62djs.jpg",
+      "organ": "bark",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/slash-ato44b.jpg",
+      "organ": "slash",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/venation-r8qr0u.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/venation-chnh5n.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/venation-0swlmi.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/venation-gzpeqz.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-a-fg/herbarium-8rx4ue.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4792 · CAY065618"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "4792",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5",
+      "barcode": "CAY065618"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station, Inselberg"
+      },
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Prévost 4792"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv du GP ; Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

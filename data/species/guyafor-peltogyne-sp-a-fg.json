@@ -1,0 +1,94 @@
+{
+  "id": "guyafor-peltogyne-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Peltogyne",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MPB2-188"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-peltogyne-sp-a-fg/twig-7n9utb.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4650"
+    },
+    {
+      "src": "photos/guyafor-peltogyne-sp-a-fg/twig-eukyqq.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4650"
+    },
+    {
+      "src": "photos/guyafor-peltogyne-sp-a-fg/venation-7f0ppe.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4650"
+    },
+    {
+      "src": "photos/guyafor-peltogyne-sp-a-fg/venation-res8k8.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4650"
+    },
+    {
+      "src": "photos/guyafor-peltogyne-sp-a-fg/herbarium-bl91ye.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2447 · CAY158896"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "4650",
+      "herbarium": "CAY",
+      "locality": "Montagne Plomb"
+    },
+    {
+      "collector": "Sabatier",
+      "number": "2447",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5",
+      "barcode": "CAY158896"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Montagne Plomb",
+        "voucher": "Prévost 4650"
+      },
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Sabatier 2447"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2 ; Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

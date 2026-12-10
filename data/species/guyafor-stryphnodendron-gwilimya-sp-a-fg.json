@@ -1,0 +1,104 @@
+{
+  "id": "guyafor-stryphnodendron-gwilimya-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Stryphnodendron",
+  "species": "(Gwilimya) sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/twig-zdd09j.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/twig-n6rspa.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/twig-ksrd9q.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/venation-rvw7fq.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/venation-ukbvzn.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/venation-ugly7t.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/venation-h5w1sd.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/herbarium-snpmfq.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-stryphnodendron-gwilimya-sp-a-fg/herbarium-tie7uz.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2302 · CAY007810"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "2302",
+      "herbarium": "CAY",
+      "locality": "Mont La Fumée",
+      "barcode": "CAY007810"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.21,
+        "lon": -54.447,
+        "locality": "Monts Tumuc-Humac - Borne Frontière 1"
+      },
+      {
+        "lat": 3.38,
+        "lon": -53.12,
+        "locality": "Mont La Fumée",
+        "voucher": "Sabatier 2302"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv BOU1 ; Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "guyafor-hymenaea-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Hymenaea",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/twig-3twwsr.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4871"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/twig-qcmtxd.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5572"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/venation-5tvl70.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4871"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/venation-in4zyb.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5572"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/venation-nb4u2a.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5572"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/petiole-ep7ojr.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4871"
+    },
+    {
+      "src": "photos/guyafor-hymenaea-sp-a-fg/petiole-88sijo.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5572"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4871",
+      "herbarium": "CAY",
+      "locality": "route Cayenne - Saint-Georges"
+    },
+    {
+      "collector": "Sabatier",
+      "number": "5572",
+      "herbarium": "CAY",
+      "locality": "route Cayenne - Saint-Georges"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.13,
+        "lon": -52.8,
+        "locality": "route Cayenne - Saint-Georges",
+        "voucher": "Sabatier 4871"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

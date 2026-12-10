@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-eugenia-sp-e-fg",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.E-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "codes": [
+    "PG14-2A2"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-eugenia-sp-e-fg/herbarium-u76tmj.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2116"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2116",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.013,
+        "lon": -52.931,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Molino 2116"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PG14."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

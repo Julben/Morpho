@@ -1,0 +1,190 @@
+{
+  "id": "guyafor-eugenia-sp-o-fg",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.O-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-noc3nx.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-24jj0e.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-b1bdxh.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-ismfp7.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-171olr.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-u9huzz.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-e9qsh5.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/twig-2irf25.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/venation-8nsbhc.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/venation-24d7ug.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/venation-oolxjh.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/venation-t4mzxs.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/venation-24bgey.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-8mvq9l.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 3430"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-8jp5jo.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-y8yds9.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-p9gs2g.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-44x311.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/fruit-mifq6a.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/herbarium-t8kj34.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2075"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-o-fg/herbarium-uffq7z.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 3430 · CAY220109"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2075",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb"
+    },
+    {
+      "collector": "Molino",
+      "number": "3430",
+      "herbarium": "CAY",
+      "locality": "Nouragues research station",
+      "barcode": "CAY220109"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Molino 2075"
+      },
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station",
+        "voucher": "Molino 3430"
+      },
+      {
+        "lat": 5.272,
+        "lon": -52.938,
+        "locality": "Paracou research station"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2 ; Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP ; Coordonnées Guyadiv PAR1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

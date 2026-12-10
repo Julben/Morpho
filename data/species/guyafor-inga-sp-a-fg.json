@@ -1,0 +1,54 @@
+{
+  "id": "guyafor-inga-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Inga",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "PAR7X-907"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-inga-sp-a-fg/herbarium-gbds3d.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 1924 · CAY080698"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "1924",
+      "herbarium": "CAY",
+      "locality": "Paracou research station",
+      "barcode": "CAY080698"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.268,
+        "lon": -52.929,
+        "locality": "Paracou research station",
+        "voucher": "Molino 1924"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PAR7."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

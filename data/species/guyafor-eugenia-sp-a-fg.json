@@ -1,0 +1,114 @@
+{
+  "id": "guyafor-eugenia-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.A-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "codes": [
+    "MPB2-811"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/twig-9zcyj0.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/twig-tebg3n.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/twig-nrlvvl.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/twig-b3jfd2.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/twig-cdv5kf.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/venation-wz1r56.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/venation-xsik06.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/venation-dq8hjb.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/venation-87m6d4.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/fruit-89y8zf.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-a-fg/herbarium-mo9gk0.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 4660 · CAY035828"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "4660",
+      "herbarium": "CAY",
+      "locality": "Montagne Plomb",
+      "barcode": "CAY035828"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Montagne Plomb",
+        "voucher": "Prévost 4660"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

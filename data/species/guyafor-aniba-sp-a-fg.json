@@ -1,0 +1,89 @@
+{
+  "id": "guyafor-aniba-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Aniba",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "SPP-623"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/twig-td8rjf.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591"
+    },
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/twig-sfh3dp.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591"
+    },
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/twig-qntkb8.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591"
+    },
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/venation-qna5ac.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591"
+    },
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/venation-91urhp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591"
+    },
+    {
+      "src": "photos/guyafor-aniba-sp-a-fg/herbarium-yudbc2.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5591 · CAY111636"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "5591",
+      "herbarium": "CAY",
+      "locality": "Montagne des Chevaux - Zone à Spirotropis",
+      "barcode": "CAY111636"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.714,
+        "lon": -52.397,
+        "locality": "Montagne des Chevaux - Zone à Spirotropis",
+        "voucher": "Sabatier 5591"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv SPP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

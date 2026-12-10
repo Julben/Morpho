@@ -1,0 +1,77 @@
+{
+  "id": "guyafor-ocotea-sp-i-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Ocotea",
+  "species": "sp.I-FG",
+  "authority": "Werff",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-ocotea-sp-i-fg/herbarium-yb29lg.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4899 · CAY047397"
+    },
+    {
+      "src": "photos/guyafor-ocotea-sp-i-fg/herbarium-ywwwqo.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4899 · CAY047398"
+    },
+    {
+      "src": "photos/guyafor-ocotea-sp-i-fg/herbarium-69sfhq.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 2958"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4899",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY047397, CAY047398"
+    },
+    {
+      "collector": "Sabatier",
+      "number": "2958",
+      "herbarium": "CAY",
+      "locality": "Nouragues research station"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Sabatier 4899"
+      },
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station",
+        "voucher": "Sabatier 2958"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2 ; Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

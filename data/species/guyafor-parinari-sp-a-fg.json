@@ -1,0 +1,58 @@
+{
+  "id": "guyafor-parinari-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Chrysobalanaceae",
+  "genus": "Parinari",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-parinari-sp-a-fg/herbarium-lpwx13.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5728 · CAY103772"
+    },
+    {
+      "src": "photos/guyafor-parinari-sp-a-fg/herbarium-8zlvza.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5728 · CAY103773"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "5728",
+      "herbarium": "CAY",
+      "locality": "Mont Itoupé",
+      "barcode": "CAY103772, CAY103773"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.022,
+        "lon": -53.091,
+        "locality": "Mont Itoupé",
+        "voucher": "Sabatier 5728"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ITO1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

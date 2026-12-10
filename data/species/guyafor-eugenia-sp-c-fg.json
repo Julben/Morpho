@@ -1,0 +1,67 @@
+{
+  "id": "guyafor-eugenia-sp-c-fg",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.C-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/twig-5hj01a.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/venation-j2p819.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/venation-o8z66s.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/venation-wybecp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/fruit-ftp0vh.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/fruit-u0524a.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-eugenia-sp-c-fg/fruit-xgq3xn.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": []
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-inga-sp-c-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Inga",
+  "species": "sp.C-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "MC87-121"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-inga-sp-c-fg/herbarium-somifo.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2696"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2696",
+      "herbarium": "CAY",
+      "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 89"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.057,
+        "lon": -52.086,
+        "locality": "Interfluve Kourouaïe-Capiri - Montagne couronnée 89",
+        "voucher": "Molino 2696"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MC87a."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

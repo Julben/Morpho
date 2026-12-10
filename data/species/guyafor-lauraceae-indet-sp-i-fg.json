@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-lauraceae-indet-sp-i-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Indet.",
+  "species": "sp.I-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "BOU2-79"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-lauraceae-indet-sp-i-fg/herbarium-glszxz.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2319"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2319",
+      "herbarium": "CAY",
+      "locality": "Monts Tumuc-Humac - Borne Frontière 2"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.215,
+        "lon": -54.442,
+        "locality": "Monts Tumuc-Humac - Borne Frontière 2",
+        "voucher": "Molino 2319"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv BOU2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

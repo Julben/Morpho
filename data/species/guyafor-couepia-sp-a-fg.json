@@ -1,0 +1,61 @@
+{
+  "id": "guyafor-couepia-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Chrysobalanaceae",
+  "genus": "Couepia",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "TORT3-368"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-couepia-sp-a-fg/herbarium-ywfycr.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5634 · CAY108327"
+    },
+    {
+      "src": "photos/guyafor-couepia-sp-a-fg/herbarium-flmof6.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5634 · CAY108328"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "5634",
+      "herbarium": "CAY",
+      "locality": "Montagne Tortue",
+      "barcode": "CAY108327, CAY108328"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.191,
+        "lon": -52.439,
+        "locality": "Montagne Tortue",
+        "voucher": "Sabatier 5634"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv TORT3."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

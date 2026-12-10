@@ -1,0 +1,106 @@
+{
+  "id": "guyafor-sloanea-sp-g-fg",
+  "referential": "guyafor",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.G-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "NOU10L409"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-68bkbl.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-v7zcu3.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-xsz2jw.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-51p9hb.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-w1n0bt.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/habit-bzu2g1.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/venation-u3ehkp.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/venation-6b53vm.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sloanea-sp-g-fg/herbarium-u7mhs0.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Prévost 2990"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Prévost",
+      "number": "2990",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station, Inselberg"
+      },
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Prévost 2990"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv du GP ; Coordonnées Guyadiv PSE1B."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

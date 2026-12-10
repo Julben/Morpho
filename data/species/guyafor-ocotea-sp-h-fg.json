@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-ocotea-sp-h-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Ocotea",
+  "species": "sp.H-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "ALA10-89"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-ocotea-sp-h-fg/herbarium-g2n882.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 3397"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "3397",
+      "herbarium": "CAY",
+      "locality": "Monts Tumuc-Humac - Crique Alama"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 2.237,
+        "lon": -54.446,
+        "locality": "Monts Tumuc-Humac - Crique Alama",
+        "voucher": "Molino 3397"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv ALA1."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

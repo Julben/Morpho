@@ -1,0 +1,106 @@
+{
+  "id": "guyafor-ormosia-sp-b-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Ormosia",
+  "species": "sp.B-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/twig-pq33m2.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/twig-exh7t7.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/venation-wmjlyc.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/venation-jfqzae.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/venation-p4tyq8.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/venation-r8z7sy.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/petiole-suorei.jpg",
+      "organ": "petiole",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420"
+    },
+    {
+      "src": "photos/guyafor-ormosia-sp-b-fg/herbarium-aqw3xz.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3420 · CAY030040"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "3420",
+      "herbarium": "CAY",
+      "locality": "Rivière Grand Inini",
+      "barcode": "CAY030040"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.62,
+        "lon": -53.83,
+        "locality": "Rivière Grand Inini",
+        "voucher": "Sabatier 3420"
+      },
+      {
+        "lat": 3.4,
+        "lon": -53.5,
+        "locality": "Rivière Grand Inini",
+        "voucher": "Sabatier 3420"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

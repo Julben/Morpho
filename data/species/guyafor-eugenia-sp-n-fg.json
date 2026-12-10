@@ -1,0 +1,50 @@
+{
+  "id": "guyafor-eugenia-sp-n-fg",
+  "referential": "guyafor",
+  "family": "Myrtaceae",
+  "genus": "Eugenia",
+  "species": "sp.N-FG",
+  "authority": "Holst",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-eugenia-sp-n-fg/herbarium-moo6ht.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Mori 15172"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Mori",
+      "number": "15172",
+      "herbarium": "CAY",
+      "locality": "Mont La Fumée"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.37,
+        "lon": -53.12,
+        "locality": "Mont La Fumée",
+        "voucher": "Mori 15172"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

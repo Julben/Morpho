@@ -1,0 +1,96 @@
+{
+  "id": "guyafor-copaifera-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Copaifera",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "PG17-09B2"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/twig-c4nps2.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/twig-zgqg6n.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/venation-dv0sdt.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/venation-cf8k24.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/inflorescence-kz1v4n.jpg",
+      "organ": "inflorescence",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/inflorescence-36zwbr.jpg",
+      "organ": "inflorescence",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/fruit-dholnk.jpg",
+      "organ": "fruit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-copaifera-sp-a-fg/herbarium-ls5dc7.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2124 · CAY071173"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2124",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY071173"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.002,
+        "lon": -52.949,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Molino 2124"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PG17."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

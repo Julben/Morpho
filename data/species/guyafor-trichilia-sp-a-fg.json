@@ -1,0 +1,102 @@
+{
+  "id": "guyafor-trichilia-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Meliaceae",
+  "genus": "Trichilia",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "TORT4-340"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/twig-4kpmgx.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/twig-j89qiy.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/twig-hl7i6b.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/twig-7a19qm.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/venation-wa3fuu.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/venation-kiycgq.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/venation-kv4uz8.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    },
+    {
+      "src": "photos/guyafor-trichilia-sp-a-fg/venation-tkb4kv.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 5648"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "5648",
+      "herbarium": "CAY",
+      "locality": "Montagne Tortue"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.192,
+        "lon": -52.439,
+        "locality": "Montagne Tortue",
+        "voucher": "Sabatier 5648"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv TORT4."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

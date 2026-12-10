@@ -1,0 +1,50 @@
+{
+  "id": "guyafor-lauraceae-indet-sp-g-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Indet.",
+  "species": "sp.G-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-lauraceae-indet-sp-g-fg/herbarium-g6bduy.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 1973"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "1973",
+      "herbarium": "CAY",
+      "locality": "Nouragues research station"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station",
+        "voucher": "Sabatier 1973"
+      }
+    ],
+    "notes": {
+      "fr": "Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

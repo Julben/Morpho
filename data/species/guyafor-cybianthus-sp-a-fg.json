@@ -1,0 +1,54 @@
+{
+  "id": "guyafor-cybianthus-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Primulaceae",
+  "genus": "Cybianthus",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "PG17-091B2"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-cybianthus-sp-a-fg/herbarium-htn74r.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2130 · CAY071184"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2130",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY071184"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.002,
+        "lon": -52.949,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Molino 2130"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PG17."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

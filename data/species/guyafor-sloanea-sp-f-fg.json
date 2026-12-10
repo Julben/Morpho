@@ -1,0 +1,50 @@
+{
+  "id": "guyafor-sloanea-sp-f-fg",
+  "referential": "guyafor",
+  "family": "Elaeocarpaceae",
+  "genus": "Sloanea",
+  "species": "sp.F-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-sloanea-sp-f-fg/herbarium-oavqu2.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Mori 25669"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Mori",
+      "number": "25669",
+      "herbarium": "CAY",
+      "locality": "Camp Arataï"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 3.59,
+        "lon": -52.34,
+        "locality": "Camp Arataï",
+        "voucher": "Mori 25669"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées étiquette herbier."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

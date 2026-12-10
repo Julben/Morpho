@@ -1,0 +1,96 @@
+{
+  "id": "guyafor-sterculia-sp-1-fg",
+  "referential": "guyafor",
+  "family": "Malvaceae",
+  "genus": "Sterculia",
+  "species": "sp.1-FG",
+  "authority": "Engel",
+  "status": "morphospecies",
+  "codes": [
+    "PG02-09B1"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/twig-h5kyd4.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/twig-zxefb1.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-2cv9ra.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-8mhzcf.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-aggo7h.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-i8n021.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-zjst0o.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-ut722m.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-z3d22u.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-sterculia-sp-1-fg/venation-63780y.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.027,
+        "lon": -52.927,
+        "locality": "Forêt domaniale de Crique Plomb"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PG02."
+    }
+  },
+  "references": [
+    {
+      "citation": "Guyafor (code du morphotaxon)"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

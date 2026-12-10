@@ -1,0 +1,107 @@
+{
+  "id": "guyafor-taralea-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Fabaceae",
+  "genus": "Taralea",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/twig-v6xe13.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/twig-wy34vk.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/twig-dvrmfq.jpg",
+      "organ": "twig",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/venation-si8b4t.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/venation-xdzwzg.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/venation-ihynay.jpg",
+      "organ": "venation",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/inflorescence-a3k9j2.jpg",
+      "organ": "inflorescence",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/inflorescence-hhjzh7.jpg",
+      "organ": "inflorescence",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962"
+    },
+    {
+      "src": "photos/guyafor-taralea-sp-a-fg/herbarium-b9c0c2.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 4962 · CAY065656"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "4962",
+      "herbarium": "CAY",
+      "locality": "Forêt domaniale de Crique Plomb",
+      "barcode": "CAY065656"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.014,
+        "lon": -52.928,
+        "locality": "Forêt domaniale de Crique Plomb",
+        "voucher": "Sabatier 4962"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv MPB2."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

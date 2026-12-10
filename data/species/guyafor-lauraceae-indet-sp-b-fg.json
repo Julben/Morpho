@@ -1,0 +1,53 @@
+{
+  "id": "guyafor-lauraceae-indet-sp-b-fg",
+  "referential": "guyafor",
+  "family": "Lauraceae",
+  "genus": "Indet.",
+  "species": "sp.B-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "codes": [
+    "TORT3-107"
+  ],
+  "photos": [
+    {
+      "src": "photos/guyafor-lauraceae-indet-sp-b-fg/herbarium-3dqat2.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Molino 2708"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Molino",
+      "number": "2708",
+      "herbarium": "CAY",
+      "locality": "Montagne Tortue"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 4.191,
+        "lon": -52.439,
+        "locality": "Montagne Tortue",
+        "voucher": "Molino 2708"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv TORT3."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}

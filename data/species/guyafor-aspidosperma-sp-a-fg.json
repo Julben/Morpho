@@ -1,0 +1,62 @@
+{
+  "id": "guyafor-aspidosperma-sp-a-fg",
+  "referential": "guyafor",
+  "family": "Apocynaceae",
+  "genus": "Aspidosperma",
+  "species": "sp.A-FG",
+  "authority": "Sabatier & Molino",
+  "status": "morphospecies",
+  "photos": [
+    {
+      "src": "photos/guyafor-aspidosperma-sp-a-fg/habit-pli03m.jpg",
+      "organ": "habit",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "src": "photos/guyafor-aspidosperma-sp-a-fg/herbarium-15fu4t.jpg",
+      "organ": "herbarium",
+      "author": "Julien Engel",
+      "license": "CC BY 4.0",
+      "specimen": "Sabatier 3016 · CAY003325"
+    }
+  ],
+  "vouchers": [
+    {
+      "collector": "Sabatier",
+      "number": "3016",
+      "herbarium": "CAY",
+      "locality": "Piste de Saint-Élie km 16,5",
+      "barcode": "CAY003325"
+    }
+  ],
+  "distribution": {
+    "countries": [
+      "GF"
+    ],
+    "occurrences": [
+      {
+        "lat": 5.297,
+        "lon": -53.055,
+        "locality": "Piste de Saint-Élie km 16,5",
+        "voucher": "Sabatier 3016"
+      },
+      {
+        "lat": 4.083,
+        "lon": -52.673,
+        "locality": "Nouragues research station"
+      }
+    ],
+    "notes": {
+      "fr": "Coordonnées Guyadiv PSE1B ; Je ne sais pas si camp Arataye ou Inselberg, j'ai repris les coordonnées Guyadiv du GP."
+    }
+  },
+  "references": [
+    {
+      "citation": "Molino et al. 2022 Adansonia (code du morphotaxon)",
+      "url": "http://adansonia.com/44/26"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10"
+}
