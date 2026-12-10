@@ -4,7 +4,7 @@ Atlas collaboratif des morphoespèces d’arbres : arborescence famille › genr
 
 [Français](#français) · [Português](#português) · [Español](#español) · [English](#english)
 
-> Les fiches et correspondances `demo` fournies sont **fictives** et les photos générées. Elles servent à montrer l’application et sont à supprimer avant publication : fichiers `data/species/demo-*.json` et `data/links/*-demo*.json`, et dossiers `photos/demo-*` et `data/comments/demo-*`.
+> Les fiches `demo` restantes (référentiel Manaus) sont **fictives** et les photos générées. Elles servent à montrer l’application et sont à supprimer avant publication : fichiers `data/species/demo-*.json` et dossiers `photos/demo-*` et `data/comments/demo-*`.
 
 ## Français
 
